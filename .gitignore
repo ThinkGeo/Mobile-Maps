@@ -205,3 +205,7 @@ FakesAssemblies/
 /ThinkGeo.UI/Desktop/DesktopSamples-HowDoI/SyntaxHighlighter/SourceCode/SimplyRotateMap.xaml.cs.html
 /ConsoleApp1
 *.idea
+
+# Internal HowDoI test driver (tools/howdoi-driver): its results, and the copy build.sh puts in the project
+/tools/howdoi-driver/out/
+/HowDoISample/ZzHowDoIDriver.cs
