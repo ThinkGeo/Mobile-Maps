@@ -16,6 +16,7 @@ choices, leave and come back, and read memory and CPU while doing it.
 | `ios/common.sh` | Shared helpers for simulator and device: install, launch, send a step, screenshot, background the app. |
 | `ios/basemap-suite.sh` | Basemap ownership suite, about 20 minutes. See the comment at the top for what each check covers. |
 | `ios/vff-soak.sh` | Memory soak: enter/leave Vector File Formats 25 times. |
+| `ios/detached-basemap.sh` | Takes the terrain sample's basemap off without disposing it, then leaves while its tiles still load. Needs network. |
 | `android/helpers.sh` | Basic adb + uiautomator helpers (tap by text, back, alive, memory). Android has no in-app driver. |
 
 Results go to `tools/howdoi-driver/out/`, which git ignores.
