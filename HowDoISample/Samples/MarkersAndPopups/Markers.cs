@@ -55,8 +55,7 @@ public class Markers : SamplePage
         // the ground, not where a flat view of the same scale would put it.
         map.SingleTap += (_, e) =>
         {
-            var world = _map.ToWorldCoordinate(e.X, e.Y, 0);
-            if (world == null) return;   // above the horizon
+            if (!_map.TryToWorldCoordinate(e.X, e.Y, 0, out var world)) return;   // above the horizon
 
             _markerOverlay.AddMarker(Guid.NewGuid().ToString(), NewMarker(world));
             _ = _markerOverlay.RefreshAsync();

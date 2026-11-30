@@ -147,8 +147,7 @@ public class ClusterMarkers : SamplePage
     /// </summary>
     private void TapAt(double screenX, double screenY)
     {
-        var tapped = _map.ToWorldCoordinate(screenX, screenY, 0);
-        if (tapped == null) return;
+        if (!_map.TryToWorldCoordinate(screenX, screenY, 0, out var tapped)) return;
 
         var worldPerPixel = _map.CurrentExtent.Width / Math.Max(1, _map.CanvasWidth);
         var reach = TapRadiusPixels * worldPerPixel;

@@ -41,7 +41,9 @@ public class OfflineTiles : SamplePage
         try
         {
             var (style, extent) = await OpenAsync(index);
+            var previous = _map.Basemap;
             _map.Basemap = new GpuBasemap(style);
+            previous?.Dispose();
             _map.CurrentExtent = extent;
 
             // The status line is only for a failure.

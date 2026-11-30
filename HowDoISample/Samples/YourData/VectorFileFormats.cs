@@ -141,7 +141,9 @@ public class VectorFileFormats : SamplePage
             style.AddStyle(ThinkGeoVectorStyles.Dark, _cloud);
             style.AddStyle(DataStyle, tiles);
 
+            var previous = _map.Basemap;
             _map.Basemap = new GpuBasemap(style);
+            previous?.Dispose();
             bounds.ScaleUp(20);
             _map.CurrentExtent = bounds;
             _status.Text = Formats[index].Holds;
