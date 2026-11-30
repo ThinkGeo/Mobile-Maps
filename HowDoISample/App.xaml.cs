@@ -17,8 +17,6 @@ public partial class App
 
         foreach (var map in maps)
         {
-            map.Basemap?.Dispose();
-            map.Basemap = null;
             map.Dispose();
         }
 

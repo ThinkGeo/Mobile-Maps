@@ -50,7 +50,7 @@ public class Markers : SamplePage
 
         // Tap the map to add a marker, tap a marker to take it away.
         //
-        // The ground point is asked for through the camera - ToWorldCoordinate with a
+        // The ground point is asked for through the camera - TryToWorldCoordinate with a
         // height of zero - because a tap on a tilted map means where the ray meets
         // the ground, not where a flat view of the same scale would put it.
         map.SingleTap += (_, e) =>

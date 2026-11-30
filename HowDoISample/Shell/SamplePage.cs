@@ -652,8 +652,6 @@ public abstract class SamplePage : ContentPage
 
         foreach (var map in this.GetVisualTreeDescendants().OfType<MapView>().ToList())
         {
-            map.Basemap?.Dispose();
-            map.Basemap = null;
             map.Dispose();
         }
 
