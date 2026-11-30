@@ -7,6 +7,7 @@
 #   HOWDOI_SIM_UDID     simulator to use; default: the first booted one
 #   HOWDOI_DEVICE_UDID  device to use (required when HOWDOI_TARGET=device)
 #   HOWDOI_OUT          where results go; default: tools/howdoi-driver/out
+#   HOWDOI_CONFIGURATION  the build to install: Release (default) or Debug
 
 set -u
 HOWDOI_TARGET=${HOWDOI_TARGET:-sim}
@@ -18,11 +19,11 @@ mkdir -p "$OUT_ROOT"
 
 if [ "$HOWDOI_TARGET" = device ]; then
   DEV=${HOWDOI_DEVICE_UDID:?set HOWDOI_DEVICE_UDID (see: xcrun devicectl list devices)}
-  APP=$REPO_DIR/HowDoISample/bin/Release/net10.0-ios/ios-arm64/HowDoISample.app
+  APP=$REPO_DIR/HowDoISample/bin/${HOWDOI_CONFIGURATION:-Release}/net10.0-ios/ios-arm64/HowDoISample.app
 else
   DEV=${HOWDOI_SIM_UDID:-$(xcrun simctl list devices booted | grep -oE '[0-9A-F-]{36}' | head -1)}
   [ -n "$DEV" ] || { echo "no booted simulator; boot one or set HOWDOI_SIM_UDID"; exit 1; }
-  APP=$REPO_DIR/HowDoISample/bin/Release/net10.0-ios/iossimulator-arm64/HowDoISample.app
+  APP=$REPO_DIR/HowDoISample/bin/${HOWDOI_CONFIGURATION:-Release}/net10.0-ios/iossimulator-arm64/HowDoISample.app
 fi
 
 SEQ=0; OUT=""; CONSOLE_PID=""; CONTAINER=""

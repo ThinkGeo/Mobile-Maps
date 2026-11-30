@@ -35,7 +35,8 @@ static class HowDoIDriver
                 Log($"FIRSTCHANCE {x.GetType().Name}: {x.Message.Split('\n')[0]} @ {x.StackTrace?.Split('\n').FirstOrDefault()?.Trim()}");
         };
         AppDomain.CurrentDomain.UnhandledException += (_, e) => Log($"UNHANDLED {e.ExceptionObject}");
-        TaskScheduler.UnobservedTaskException += (_, e) => Log($"UNOBSERVED {e.Exception.InnerException?.GetType().Name}: {e.Exception.InnerException?.Message}");
+        // With its stack: it was thrown and caught by the task, so the trace is complete.
+        TaskScheduler.UnobservedTaskException += (_, e) => Log($"UNOBSERVED {e.Exception.InnerException}");
         _ = Task.Run(Loop);
     }
 

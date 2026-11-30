@@ -11,6 +11,7 @@
 #   HOWDOI_PROVISION      device only: UUID of a development provisioning profile that
 #                         covers com.thinkgeo.ioshowdoi and the device
 #   HOWDOI_BUILD_ARGS     extra dotnet build arguments, e.g. -p:ThinkGeoUseSource=true
+#   HOWDOI_CONFIGURATION  Release (default) or Debug; Debug gives full stack traces
 
 set -u
 TARGET=${HOWDOI_TARGET:-sim}
@@ -31,13 +32,14 @@ fi
 trap 'rm -f "$COPY"' EXIT
 cp "$TOOL_DIR/HowDoIDriver.cs" "$COPY"
 cd "$PROJ_DIR"
-rm -rf obj/Release/net10.0-ios bin/Release/net10.0-ios
+CONFIG=${HOWDOI_CONFIGURATION:-Release}
+rm -rf obj/$CONFIG/net10.0-ios bin/$CONFIG/net10.0-ios
 echo "building $TARGET ($RID), log: $LOG"
 # ValidateXcodeVersion=false: the iOS workload may lag the installed Xcode.
-dotnet build HowDoISample.csproj -f net10.0-ios -c Release -r $RID \
+dotnet build HowDoISample.csproj -f net10.0-ios -c $CONFIG -r $RID \
   -p:ValidateXcodeVersion=false -nodeReuse:false ${SIGN[@]+"${SIGN[@]}"} ${HOWDOI_BUILD_ARGS:-} > "$LOG" 2>&1
 if grep -q "Build succeeded" "$LOG"; then
-  echo "ok: $(ls -d bin/Release/net10.0-ios/$RID/HowDoISample.app)"
+  echo "ok: $(ls -d bin/$CONFIG/net10.0-ios/$RID/HowDoISample.app)"
 else
   echo "BUILD FAILED"; grep -E " error " "$LOG" | sort -u | head -10; exit 1
 fi
