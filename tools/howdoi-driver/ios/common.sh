@@ -40,7 +40,12 @@ install_app() {
 start() {
   OUT=$OUT_ROOT/$1; rm -rf "$OUT"; mkdir -p "$OUT"; SEQ=0
   if [ "$HOWDOI_TARGET" = device ]; then
+    # Reset the command file first: the last run's steps are still in the sandbox, and the
+    # driver would replay them before this run's first step.
+    xcrun devicectl device process terminate --device "$DEV" --pid "$(app_pid)" >/dev/null 2>&1
     printf '0\n' > "$OUT_ROOT/.cmd"
+    xcrun devicectl device copy to --device "$DEV" --source "$OUT_ROOT/.cmd" --destination Library/zz_cmd.txt \
+      --domain-type appDataContainer --domain-identifier $BUNDLE -q --timeout 30 >/dev/null 2>&1
     xcrun devicectl device process launch --device "$DEV" --terminate-existing --console \
       -e '{"HOWDOI_DRIVER":"1","THINKGEO_LOG_LEVEL":"Warning","THINKGEO_LOG_CONSOLE":"1"}' \
       $BUNDLE > "$OUT/console.log" 2>&1 &
@@ -99,10 +104,12 @@ background() {
   sleep 5
 }
 
+app_pid() { xcrun devicectl device info processes --device "$DEV" 2>/dev/null | grep 'HowDoISample.app/HowDoISample' | awk '{print $1}' | head -1; }
+
 finish() {
   if [ "$HOWDOI_TARGET" = device ]; then
     kill "$CONSOLE_PID" 2>/dev/null
-    local pid; pid=$(xcrun devicectl device info processes --device "$DEV" 2>/dev/null | grep 'HowDoISample.app/HowDoISample' | awk '{print $1}' | head -1)
+    local pid; pid=$(app_pid)
     [ -n "$pid" ] && xcrun devicectl device process terminate --device "$DEV" --pid "$pid" >/dev/null 2>&1
   else
     cp "$CONTAINER/Library/zz_log.txt" "$OUT/zz_log.txt" 2>/dev/null

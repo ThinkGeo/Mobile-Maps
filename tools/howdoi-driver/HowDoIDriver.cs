@@ -110,6 +110,11 @@ static class HowDoIDriver
             case "pan":
                 await Main(async () => { var m = CurrentMap()!; await m.ZoomOutAsync(); });
                 break;
+            case "unsetbasemap":
+                // Takes the basemap off without disposing it, as an app that replaces its
+                // basemap may: the work it started (tiles landing) must not crash the app.
+                await Main(() => { CurrentMap()!.Basemap = null; return Task.CompletedTask; });
+                break;
             case "zoomin":
                 await Main(async () => { var m = CurrentMap()!; await m.ZoomInAsync(); });
                 break;

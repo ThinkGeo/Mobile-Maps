@@ -78,6 +78,7 @@ sequence number followed by one command per line:
 | `choose <n>` | Picks option n in the sample's choice strip. |
 | `tilt <degrees>` | Tilts the map. |
 | `pan`, `zoomin` | Zooms out / in one level. |
+| `unsetbasemap` | Takes the basemap off the map without disposing it, as an app replacing its basemap may. |
 | `wait <seconds>` | Waits. |
 | `state` | Logs the page, the map's tilt, basemap and scale, and the GL views. |
 | `mem` | Logs memory: phys_footprint, the number Xcode's gauge shows, and managed heap. |
