@@ -4,7 +4,7 @@
 ThinkGeo Cloud Maps as the base map and a shapefile of the world's capitals drawn over it. The map is
 drawn on the GPU, which is how ThinkGeo 15.1 draws maps.
 
-The project targets iOS 15, Android 7.0 (API 24) and, on a Windows machine, Windows 10 version
+The project targets iOS 15, Android 5.0 (API 21) and, on a Windows machine, Windows 10 version
 1809 or later. It needs .NET 10 with the MAUI workload.
 
 <img src="assets/quick_start_zoom.gif" width="300" alt="The finished quick start on an iPhone: the world's capitals over the base map, zooming in to Europe and back out">

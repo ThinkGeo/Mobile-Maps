@@ -60,7 +60,7 @@ dotnet build HowDoISample.csproj -f net10.0-android36.0
 dotnet build HowDoISample.csproj -f net10.0-windows10.0.19041.0
 ```
 
-- It needs .NET 10 with the MAUI workload. The minimums are iOS 15, Android 7.0 (API 24) and
+- It needs .NET 10 with the MAUI workload. The minimums are iOS 15, Android 5.0 (API 21) and
   Windows 10 version 1809.
 - The project builds against the published NuGet packages, so a clone of this repository is all it
   needs.

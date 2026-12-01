@@ -32,7 +32,7 @@ GPU basemap, as they were above the earlier one.
 |---|---|
 | Packages | `ThinkGeo.UI.Maui` and `ThinkGeo.Gpu`, on [nuget.org](https://www.nuget.org/packages/ThinkGeo.UI.Maui). Everything in this repository is built against **15.1.0**. |
 | Platforms | The GPU map runs on iOS, Android and Windows. |
-| Requires | .NET 10 with the MAUI workload. The samples set iOS 15, Android 7.0 (API 24) and Windows 10 version 1809 as their minimums. |
+| Requires | .NET 10 with the MAUI workload. The samples set iOS 15, Android 5.0 (API 21) and Windows 10 version 1809 as their minimums. |
 
 Up to 15.0.1, ThinkGeo drew the MAUI map with the earlier renderer, in which a map is a
 stack of overlays, with no `GpuBasemap`. The samples written for it are kept at the tag
