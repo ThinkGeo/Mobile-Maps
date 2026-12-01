@@ -24,7 +24,7 @@ public static class SampleCatalog
     {
         // ---- Map Navigation ----
         new("Map Navigation", "Buildings in 3D",
-            "A city with its real height: one extrusion layer over a published style stands the Upper East Side up beside Central Park, and a switch moves the whole map between the light and dark themes",
+            "A city with its real height: the ThinkGeo style's own extrusion layer stands the Upper East Side up beside Central Park, and a switch moves the whole map between the light and dark themes",
             "GpuBasemap, fill-extrusion", () => new BuildingsIn3D(),
             aliases: "buildings, 3D buildings, extrusion, fill-extrusion, city, skyline, height, tilt, "
                    + "style.json, SetStyleAsync, dark theme, light theme, first map, New York, Manhattan"),

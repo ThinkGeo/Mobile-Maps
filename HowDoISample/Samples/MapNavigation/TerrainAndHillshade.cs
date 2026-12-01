@@ -1,4 +1,3 @@
-using System.Text.Json.Nodes;
 using Microsoft.Maui.Controls.Shapes;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
@@ -18,22 +17,13 @@ namespace HowDoISample.Samples;
 public class TerrainAndHillshade : SamplePage
 {
     /// <summary>
-    /// The published street style, read for its lines and symbols alone.
+    /// The ThinkGeo Cloud vector tiles both styles read: the roads over the photograph,
+    /// and the whole drawn map. Its style carries the buildings as a fill-extrusion layer.
     /// </summary>
-    private const string StreetsStyleUri = "https://tiles.preludemaps.com/styles/WorldStreets_Light/style.json";
-
-    /// <summary>The vector source that style declares; the buildings come from it.</summary>
-    private const string BuildingSource = "planet_06-20-2026";
-
-    private const string HillshadeStyle = """
+    private readonly ThinkGeoVectorTileSource _cloud = new(SampleShared.CloudApiKey)
     {
-      "layers": [
-        { "type": "hillshade",
-          "source": "terrain-dem",
-          "paint": { "hillshade-exaggeration": 0.4 } }
-      ]
-    }
-    """;
+        VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder),
+    };
 
     /// <summary>
     /// Mount Rainier, from the south, where Paradise Road and Stevens Canyon Road
@@ -99,27 +89,6 @@ public class TerrainAndHillshade : SamplePage
         _ = map.RefreshAsync();
         _ = RunEntranceAsync(map);
     }
-
-    /// <summary>
-    /// Buildings, standing on the terrain in both styles. Opaque, so the slope behind
-    /// a building does not show through its walls.
-    /// </summary>
-    private static JsonObject BuildingLayer() => new()
-    {
-        ["id"] = "building-3d",
-        ["type"] = "fill-extrusion",
-        ["source"] = BuildingSource,
-        ["source-layer"] = "building",
-        ["minzoom"] = 13,
-        ["filter"] = new JsonArray("!=", "hide_3d", true),
-        ["paint"] = new JsonObject
-        {
-            ["fill-extrusion-color"] = "#D9DEE5",
-            ["fill-extrusion-height"] = new JsonArray("get", "render_height"),
-            ["fill-extrusion-base"] = new JsonArray("get", "render_min_height"),
-            ["fill-extrusion-opacity"] = 1,
-        },
-    };
 
     /// <summary>
     /// A dot and a name, anchored on its ground point. Drawn rather than loaded, so the
@@ -213,12 +182,11 @@ public class TerrainAndHillshade : SamplePage
                 sourceId: "thinkgeo")
             .SetTerrain(_dem, 1.35)
 
-            // Roads over the photograph, and nothing else from that document. Lines
-            // only, no symbols: a road is draped on the terrain, so a ridge in front of
-            // it hides it, while a label is drawn in screen space and would show
-            // through the mountain.
-            .AddStyle(StreetsStyleUri, null, StyleLayerType.Line)
-            .AddLayer(BuildingLayer())
+            // Roads and buildings over the photograph, and nothing else from that style.
+            // No symbols: a road is draped on the terrain, so a ridge in front of it
+            // hides it, while a label is drawn in screen space and would show through
+            // the mountain.
+            .AddStyle(ThinkGeoVectorStyles.Light, _cloud, StyleLayerType.Line, StyleLayerType.FillExtrusion)
             .SetSky(GeoColor.FromHtml("#6FB2EF"), GeoColor.FromHtml("#EAF4FF"), 0.85);
 
     /// <summary>
@@ -227,12 +195,12 @@ public class TerrainAndHillshade : SamplePage
     /// is invisible until something shades it.
     /// </summary>
     private MapStyle VectorStyle() =>
-        new MapStyle(StreetsStyleUri)
+        new MapStyle(ThinkGeoVectorStyles.Light, _cloud)
             .SetTerrain(_dem, 1.35)
-            .AddStyle(HillshadeStyle)
 
-            // After the hillshade, so the shade is not laid over the walls.
-            .AddLayer(BuildingLayer())
+            // Over the land and water, under the roads, the buildings and the labels:
+            // the shade falls on the ground and not on what stands on it.
+            .AddHillshade(_dem, new HillshadePaint(0.4f), StyleLayerSlot.AboveFills)
             .SetSky(GeoColor.FromHtml("#6FB2EF"), GeoColor.FromHtml("#EAF4FF"), 0.85);
 
     /// <summary>The switch between the two styles.</summary>

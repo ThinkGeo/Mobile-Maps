@@ -1,4 +1,3 @@
-using System.Text.Json.Nodes;
 using Microsoft.Maui.Controls.Shapes;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
@@ -7,12 +6,12 @@ using ThinkGeo.UI.Maui;
 namespace HowDoISample.Samples;
 
 /// <summary>
-/// The city with its real height. One fill-extrusion layer over a published style
-/// stands Manhattan up, and the map opens already tilted because the tilt is what
-/// makes the height visible.
+/// The city with its real height. The ThinkGeo Cloud styles carry a fill-extrusion
+/// layer for buildings, so Manhattan stands up with no layer of its own, and the map
+/// opens already tilted because the tilt is what makes the height visible.
 /// <para>
-/// The switch changes the whole map between the two themes the same server
-/// publishes: a different map is a different style URI. Everything specific to the
+/// The switch changes the whole map between the light and the dark ThinkGeo style:
+/// a different map is a different style over the same tiles. Everything specific to the
 /// GPU is the one line that assigns the basemap; the map view, the camera and the
 /// gestures are the ordinary MAUI ones.
 /// </para>
@@ -20,15 +19,14 @@ namespace HowDoISample.Samples;
 public class BuildingsIn3D : ContentPage
 {
     /// <summary>
-    /// The same map in two themes, published side by side by the same server and
-    /// declaring the same vector source - so the extrusion layer below is written
-    /// once and reads whichever is loaded.
+    /// The ThinkGeo Cloud vector tiles both themes draw from, kept on the device between
+    /// runs. One source for the two styles, so flipping the theme does not fetch the
+    /// tiles again.
     /// </summary>
-    private const string DarkStyleUri = "https://tiles.preludemaps.com/styles/WorldStreets_Dark/style.json";
-    private const string LightStyleUri = "https://tiles.preludemaps.com/styles/WorldStreets_Light/style.json";
-
-    /// <summary>The vector source both styles declare; the buildings come from it.</summary>
-    private const string BuildingSource = "planet_06-20-2026";
+    private readonly ThinkGeoVectorTileSource _cloud = new(SampleShared.CloudApiKey)
+    {
+        VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder),
+    };
 
     /// <summary>
     /// Fifth Avenue in the eighties, where the Upper East Side meets Central Park, in
@@ -120,39 +118,12 @@ public class BuildingsIn3D : ContentPage
     private MapStyle _lightStyle;
 
     /// <summary>
-    /// One of the two published styles, with a 3D building layer added on top of it.
-    /// <para>
-    /// Neither style has any 3D in it, but the tiles behind both do: the building layer
-    /// carries render_height, render_min_height and hide_3d, so one extrusion layer is
-    /// enough to stand the city up. The buildings are only in the tiles from zoom 13,
-    /// so the layer waits for it.
-    /// </para>
+    /// One of the two ThinkGeo styles. Each has a fill-extrusion layer reading the
+    /// buildings' render_height and render_min_height, in the colours of its theme,
+    /// from zoom 14 on.
     /// </summary>
-    private static MapStyle BuildStyle(bool dark)
-    {
-        var style = new MapStyle(dark ? DarkStyleUri : LightStyleUri);
-
-        style.AddLayer(new JsonObject
-        {
-            ["id"] = "building-3d",
-            ["type"] = "fill-extrusion",
-            ["source"] = BuildingSource,
-            ["source-layer"] = "building",
-            ["minzoom"] = 13,
-            ["filter"] = new JsonArray("!=", "hide_3d", true),
-            ["paint"] = new JsonObject
-            {
-                // Walls the theme's own buildings would have had: lit against a light
-                // map, and a shade above the dark map's background against a dark one.
-                ["fill-extrusion-color"] = dark ? "#39414B" : "#CFD3DA",
-                ["fill-extrusion-height"] = new JsonArray("get", "render_height"),
-                ["fill-extrusion-base"] = new JsonArray("get", "render_min_height"),
-                ["fill-extrusion-opacity"] = 0.95,
-            },
-        });
-
-        return style;
-    }
+    private MapStyle BuildStyle(bool dark)
+        => new(dark ? ThinkGeoVectorStyles.Dark : ThinkGeoVectorStyles.Light, _cloud);
 
     /// <summary>
     /// The round button in the bottom right corner: it asks the phone where it is and
