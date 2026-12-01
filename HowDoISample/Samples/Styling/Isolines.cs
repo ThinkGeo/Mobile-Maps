@@ -83,7 +83,7 @@ public class Isolines : SamplePage
 
         var start = (RectangleShape)_dataBounds.CloneDeep();
         start.ScaleUp(60);
-        map.CurrentExtent = start;
+        OpenOn(map, start);
 
         // One row: how many contours on the left, and whether they are drawn as lines
         // or as filled bands between them, on the right.

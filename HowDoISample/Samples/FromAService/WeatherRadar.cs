@@ -78,7 +78,7 @@ public class WeatherRadar : SamplePage, IDisposable
             }
 
             map.Basemap = new GpuBasemap(_style);
-            map.CurrentExtent = new RectangleShape(-14026255, 6446275, -7235766, 2632018);
+            OpenOn(map, new RectangleShape(-14026255, 6446275, -7235766, 2632018));
             _frameIndex = FrameCount - 1;
             ShowStatus(_frameIndex);
             await map.RefreshAsync();

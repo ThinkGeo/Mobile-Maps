@@ -87,7 +87,7 @@ public class LiveFlights : SamplePage, IDisposable
         });
         style.AddDynamic(_tracks);
         map.Basemap = new GpuBasemap(style);
-        map.CurrentExtent = new RectangleShape(-14026255, 6446275, -7235766, 2632018);
+        OpenOn(map, new RectangleShape(-14026255, 6446275, -7235766, 2632018));
         await map.RefreshAsync();
 
         _status.Text = "Fetching the sky…";
@@ -185,7 +185,7 @@ public class LiveFlights : SamplePage, IDisposable
             if (flight.Lon < -180) flight.Lon += 360;
         }
 
-        var extent = _map.CurrentExtent;
+        var extent = MapUtil.GetExtentFromCenterPoint(_map.CenterPoint, _map.CanvasWidth, _map.CanvasHeight, _map.MapScale, _map.MapUnit);
         if (extent == null) return;
 
         var south = LatitudeOf(extent.LowerLeftPoint.Y) - ViewMarginDegrees;

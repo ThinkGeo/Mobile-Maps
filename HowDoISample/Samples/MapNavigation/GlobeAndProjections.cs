@@ -179,7 +179,7 @@ public class GlobeAndProjections : SamplePage
         var height = widthInMeters * _map.CanvasHeight / Math.Max(1, _map.CanvasWidth);
 
         _map.MaxScale = definition == "3857" ? double.MaxValue : WorldFillScale(margin);
-        _map.CurrentExtent = new RectangleShape(
-            widthInMeters * -0.5, height * 0.5, widthInMeters * 0.5, height * -0.5);
+        OpenOn(_map, new RectangleShape(
+            widthInMeters * -0.5, height * 0.5, widthInMeters * 0.5, height * -0.5));
     }
 }

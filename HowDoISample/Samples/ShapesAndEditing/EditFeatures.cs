@@ -169,9 +169,9 @@ public class EditFeatures : SamplePage
         }
 
         // In pixels, not metres: what counts as "near" is what the finger can see.
-        var screenDistance = MapUtil.GetScreenDistanceBetweenTwoWorldPoints(
-            _map.CurrentExtent, school, e.TargetVertex,
-            (float)_map.CanvasWidth, (float)_map.CanvasHeight);
+        var schoolOnScreen = _map.ToScreenCoordinate(school);
+        var vertexOnScreen = _map.ToScreenCoordinate(e.TargetVertex);
+        var screenDistance = Math.Sqrt(Math.Pow(schoolOnScreen.X - vertexOnScreen.X, 2) + Math.Pow(schoolOnScreen.Y - vertexOnScreen.Y, 2));
 
         if (screenDistance >= SnapTolerance)
         {

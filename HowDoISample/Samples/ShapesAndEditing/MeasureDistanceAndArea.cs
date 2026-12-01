@@ -49,7 +49,7 @@ public class MeasureDistanceAndArea : SamplePage
         _result = AddToPanel(new Label { FontSize = 13, TextColor = PanelInk, FontAttributes = FontAttributes.Bold });
         _detail = AddStatusLabel();
 
-        map.CurrentExtent = new RectangleShape(-10_790_000, 3_925_000, -10_770_000, 3_905_000); // Frisco, TX
+        OpenOn(map, new RectangleShape(-10_790_000, 3_925_000, -10_770_000, 3_905_000)); // Frisco, TX
         Reset();
         _ = map.RefreshAsync();
     }

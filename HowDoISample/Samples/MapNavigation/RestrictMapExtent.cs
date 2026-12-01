@@ -76,7 +76,7 @@ public class RestrictMapExtent : SamplePage
         // this size cannot be held inside.
         var opening = (RectangleShape)_restrictExtent.CloneDeep();
         opening.ScaleUp(60);
-        map.CurrentExtent = opening;
+        OpenOn(map, opening);
 
         // Set after the extent, not before it: while the view is still the whole
         // world the camera levels its tilt, so a tilt set first would be lost.

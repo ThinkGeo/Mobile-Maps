@@ -145,7 +145,7 @@ public class VectorFileFormats : SamplePage
             _map.Basemap = new GpuBasemap(style);
             previous?.Dispose();
             bounds.ScaleUp(20);
-            _map.CurrentExtent = bounds;
+            OpenOn(_map, bounds);
             _status.Text = Formats[index].Holds;
         }
         catch (Exception exception)

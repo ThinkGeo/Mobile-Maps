@@ -44,7 +44,7 @@ public class OfflineTiles : SamplePage
             var previous = _map.Basemap;
             _map.Basemap = new GpuBasemap(style);
             previous?.Dispose();
-            _map.CurrentExtent = extent;
+            OpenOn(_map, extent);
 
             // The status line is only for a failure.
             _status.IsVisible = false;

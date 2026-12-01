@@ -92,7 +92,7 @@ public class ClusterMarkers : SamplePage
     /// </summary>
     private void Recluster()
     {
-        var worldPerPixel = _map.CurrentExtent.Width / Math.Max(1, _map.CanvasWidth);
+        var worldPerPixel = MapUtil.GetResolutionFromScale(_map.MapScale, _map.MapUnit);
         var cell = CellPixels * worldPerPixel;
 
         var buckets = new Dictionary<(int Column, int Row), List<PointShape>>();
@@ -149,7 +149,7 @@ public class ClusterMarkers : SamplePage
     {
         if (!_map.TryToWorldCoordinate(screenX, screenY, 0, out var tapped)) return;
 
-        var worldPerPixel = _map.CurrentExtent.Width / Math.Max(1, _map.CanvasWidth);
+        var worldPerPixel = MapUtil.GetResolutionFromScale(_map.MapScale, _map.MapUnit);
         var reach = TapRadiusPixels * worldPerPixel;
 
         string nearestId = null;
@@ -189,7 +189,7 @@ public class ClusterMarkers : SamplePage
         else
         {
             var pad = Math.Max(maxX - minX, maxY - minY) * 0.3;
-            _map.CurrentExtent = new RectangleShape(minX - pad, maxY + pad, maxX + pad, minY - pad);
+            OpenOn(_map, new RectangleShape(minX - pad, maxY + pad, maxX + pad, minY - pad));
         }
 
         _ = _map.RefreshAsync();

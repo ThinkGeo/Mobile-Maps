@@ -356,28 +356,28 @@ public abstract class SamplePage : ContentPage
     }
 
     /// <summary>
-    /// Opens the map on an extent with the whole of it on screen.
+    /// Points the map at an extent with the whole of it on screen: its centre, and the
+    /// scale at which it fits the view.
     /// <para>
-    /// A phone is tall and most extents worth opening on are wide. Handed one that
-    /// does not match the view's shape, the map fits it to the view's height and crops
-    /// the sides - which is how a map of the lower forty-eight loses both coasts. This
-    /// widens the extent to the view instead, and can only do it once the view has a
-    /// size, hence the one-shot handler rather than a constant.
+    /// A phone is tall and most extents worth opening on are wide, so the scale is the
+    /// one that fits the extent's width as well as its height - which is how a map of
+    /// the lower forty-eight keeps both coasts. That scale needs the view's size, hence
+    /// the one-shot handler rather than a constant.
     /// </para>
     /// </summary>
     protected static void OpenOn(MapView map, RectangleShape extent)
     {
-        map.CurrentExtent = extent;
+        map.CenterPoint = extent.GetCenterPoint();
 
         void Fit()
         {
-            map.CurrentExtent = MapUtil.GetDrawingExtent(extent, map.Width, map.Height);
+            map.MapScale = MapUtil.GetScale(map.MapUnit, extent, map.CanvasWidth, map.CanvasHeight);
             _ = map.RefreshAsync();
         }
 
         // BuildMap is itself called from a SizeChanged, so the view usually has its
         // size already and no further event is owed.
-        if (map.Width > 0 && map.Height > 0)
+        if (map.CanvasWidth > 0 && map.CanvasHeight > 0)
         {
             Fit();
             return;
@@ -385,7 +385,7 @@ public abstract class SamplePage : ContentPage
 
         void FitWhenSized(object sender, EventArgs e)
         {
-            if (map.Width <= 0 || map.Height <= 0) return;
+            if (map.CanvasWidth <= 0 || map.CanvasHeight <= 0) return;
 
             map.SizeChanged -= FitWhenSized;
             Fit();

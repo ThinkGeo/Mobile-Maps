@@ -101,7 +101,7 @@ public class ExportTheMapToPdf : SamplePage
 
         try
         {
-            var extent = _map.CurrentExtent;
+            var extent = MapUtil.GetExtentFromCenterPoint(_map.CenterPoint, _map.CanvasWidth, _map.CanvasHeight, _map.MapScale, _map.MapUnit);
             var sheet = Sheets[_sheet];
             var path = Path.Combine(FileSystem.CacheDirectory, "map.pdf");
 
