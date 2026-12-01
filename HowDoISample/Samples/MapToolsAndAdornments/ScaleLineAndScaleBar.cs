@@ -101,6 +101,13 @@ public class ScaleLineAndScaleBar : SamplePage
         map.AdornmentOverlay.Layers.Add(_scaleLine);
         map.AdornmentOverlay.Layers.Add(_scaleBar);
 
+        // The offsets above keep both plates under the back button. On iOS the map
+        // reaches past the safe area (see SamplePage.FillSafeArea), up under the status
+        // bar and, on its side, under the notch, while the back button stays inside it;
+        // the plates are moved down and in by the same amount, again when it turns.
+        map.SizeChanged += (_, _) => KeepClearOfTheBackButton();
+        KeepClearOfTheBackButton();
+
         AddChoiceStrip(UnitSystems.Select(u => u.Name).ToList(), 0, Show);
         _status = AddStatusLabel();
         Show(0);
@@ -108,6 +115,21 @@ public class ScaleLineAndScaleBar : SamplePage
         map.CenterPoint = new PointShape(-10778000, 3912000);
         map.MapScale = 77000;
         _ = map.RefreshAsync();
+    }
+
+    /// <summary>
+    /// Moves the plates by the strips the map reaches under past the safe area: its
+    /// negative margin, zero everywhere but iOS.
+    /// </summary>
+    private void KeepClearOfTheBackButton()
+    {
+        var left = (float)-_map.Margin.Left;
+        var top = (float)-_map.Margin.Top;
+        _scaleLine.XOffsetInPixel = 12 + left;
+        _scaleLine.YOffsetInPixel = 60 + top;
+        _scaleBar.XOffsetInPixel = 12 + left;
+        _scaleBar.YOffsetInPixel = 104 + top;
+        _ = _map.AdornmentOverlay.RefreshAsync();
     }
 
     /// <summary>One system, set on both adornments and said in words underneath.</summary>
