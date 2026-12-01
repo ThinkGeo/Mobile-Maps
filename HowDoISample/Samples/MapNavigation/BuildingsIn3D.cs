@@ -67,7 +67,7 @@ public class BuildingsIn3D : ContentPage
         // The map draws to the bottom edge of the screen rather than being inset
         // above the home indicator, and the home indicator is asked to dim itself -
         // see SamplePage, which does the same for every other sample.
-        Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.Page.SetUseSafeArea(this, false);
+        SafeAreaEdges = SafeAreaEdges.None;
         Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.Page.SetPrefersHomeIndicatorAutoHidden(this, true);
 
         _map = new MapView

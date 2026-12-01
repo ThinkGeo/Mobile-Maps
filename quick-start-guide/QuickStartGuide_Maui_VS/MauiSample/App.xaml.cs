@@ -1,5 +1,4 @@
-﻿using System.Diagnostics;
-using System.Reflection;
+﻿using System.Reflection;
 
 namespace MauiSample
 {
@@ -12,47 +11,39 @@ namespace MauiSample
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            // The map page opens the shapefile as soon as it has a size, so it is shown only
+            // once the data has been copied out of the app; until then the window is empty.
+            var window = new Window(new ContentPage());
+            ShowMapWhenDataIsReady(window);
+            return window;
         }
 
-        protected override async void OnStart()
+        // async void: a copy that fails should stop the app where it can be seen, not vanish
+        // with an unobserved task.
+        private static async void ShowMapWhenDataIsReady(Window window)
         {
             await CopySampleData(FileSystem.Current.AppDataDirectory);
-            if (Windows.FirstOrDefault() is Window window)
-                window.Page = new AppShell();
+            window.Page = new AppShell();
         }
 
         private static async Task CopySampleData(string targetFolder)
         {
             var assembly = Assembly.GetExecutingAssembly();
-            List<string> dataFiles = new List<string>
-            {
-                @"WorldCapitals.dbf",
-                @"WorldCapitals.ids",
-                @"WorldCapitals.idx",
-                @"WorldCapitals.shp",
-                @"WorldCapitals.shx"
-            };
-            foreach (var dataFile in dataFiles)
-            {
-                var localPath = @"AppData/" + dataFile;
-                var targetFilePath = Path.Combine(targetFolder, localPath);
-                if (File.Exists(targetFilePath)) continue;
+            var targetDir = Path.Combine(targetFolder, "AppData");
+            Directory.CreateDirectory(targetDir);
 
-                var targetDir = Path.Combine(targetFolder, "AppData");
-                if (!Directory.Exists(targetDir))
-                    Directory.CreateDirectory(targetDir);
+            foreach (var dataFile in new[] { "WorldCapitals.dbf", "WorldCapitals.ids", "WorldCapitals.idx", "WorldCapitals.shp", "WorldCapitals.shx" })
+            {
+                var targetFilePath = Path.Combine(targetDir, dataFile);
+                if (File.Exists(targetFilePath))
+                    continue;
 
-                var resourceName = @"MauiSample.AppData." + dataFile;
-                var sourceStream = assembly.GetManifestResourceStream(resourceName)
+                var resourceName = "MauiSample.AppData." + dataFile;
+                await using var sourceStream = assembly.GetManifestResourceStream(resourceName)
                     ?? throw new FileNotFoundException("Embedded resource not found: " + resourceName);
-                await using (var targetStream = File.Create(targetFilePath))
-                {
-                    await sourceStream.CopyToAsync(targetStream);
-                    sourceStream.Close();
-                }
+                await using var targetStream = File.Create(targetFilePath);
+                await sourceStream.CopyToAsync(targetStream);
             }
         }
-
     }
 }

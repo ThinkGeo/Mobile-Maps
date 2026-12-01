@@ -54,9 +54,9 @@ public class VectorFileFormats : SamplePage
         ("SQLite", "Frisco's restaurants"),
     };
 
-    // The basemap under the data. One source for the life of the sample: a restyle
-    // keeps the sources it recognizes, so the map below holds still while the layer
-    // above it changes file.
+    // The basemap under the data. One source for the life of the sample: each file
+    // gets a new GpuBasemap, but disposing the old one leaves the sources it was given
+    // open, so this one goes into the next with its tiles already loaded.
     private readonly ThinkGeoVectorTileSource _cloud = new(SampleShared.CloudApiKey)
     {
         VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder),

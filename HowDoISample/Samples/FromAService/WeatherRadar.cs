@@ -44,6 +44,7 @@ public class WeatherRadar : SamplePage, IDisposable
     private MapView _map;
     private Label _status;
     private int _frameIndex;
+    private bool _disposed;
 
     protected override async void BuildMap(MapView map)
     {
@@ -70,6 +71,10 @@ public class WeatherRadar : SamplePage, IDisposable
                 var png = await HttpClient.GetByteArrayAsync(
                     string.Format(CultureInfo.InvariantCulture, FrameUrlTemplate, LayerFor(minutesAgo)));
 
+                // Left while the frames were loading: stop here, or the frames still to come
+                // and the timer would outlive the page.
+                if (_disposed) return;
+
                 // Transparent where there is no echo already, so there is no colour to
                 // knock out: the WMS answers in RGBA.
                 _frames[i] = new GeoImageRasterTileSource(png, ImageExtent, new Projection(4326));
@@ -82,6 +87,7 @@ public class WeatherRadar : SamplePage, IDisposable
             _frameIndex = FrameCount - 1;
             ShowStatus(_frameIndex);
             await map.RefreshAsync();
+            if (_disposed) return;
 
             _timer = Dispatcher.CreateTimer();
             _timer.Interval = TimeSpan.FromMilliseconds(700);
@@ -122,6 +128,7 @@ public class WeatherRadar : SamplePage, IDisposable
     /// </summary>
     public void Dispose()
     {
+        _disposed = true;
         _timer?.Stop();
         foreach (var frame in _frames) frame?.Dispose();
         GC.SuppressFinalize(this);

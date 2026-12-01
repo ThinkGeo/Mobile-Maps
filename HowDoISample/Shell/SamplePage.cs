@@ -32,7 +32,7 @@ public abstract class SamplePage : ContentPage
         // right for text and wrong for a map: it leaves a band of page background
         // below the map. This asks for the inset to go; inside a NavigationPage the
         // ask does not reach the system, so FillSafeArea below is what removes it.
-        Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.Page.SetUseSafeArea(this, false);
+        SafeAreaEdges = SafeAreaEdges.None;
 
         // The home indicator is asked to dim itself, since it lies across the map.
         // Inside a NavigationPage UIKit asks the navigation's own controller rather
@@ -59,9 +59,11 @@ public abstract class SamplePage : ContentPage
         Map.Behaviors.Add(new AutoLoadMapViewBehavior());
 
         // A map that fails to draw says nothing by default - the debug log starts at
-        // LogLevel.None, so the only way an application hears about it is these two
-        // events. A gallery is exactly where a silent blank page costs the most time,
-        // so it listens and prints.
+        // LogLevel.None, so an application hears about it only through events: an
+        // overlay through MapView.OverlayDrawFailed, and a basemap tile through
+        // GpuBasemap.TileLoadFailed on the basemap a sample sets. A gallery is exactly
+        // where a silent blank page costs the most time, so it listens to the first here
+        // and prints.
         Map.OverlayDrawFailed += (_, e) =>
             Console.WriteLine($"[Sample] {e.Overlay?.GetType().Name} failed to draw: {e.Error}");
 
@@ -278,7 +280,7 @@ public abstract class SamplePage : ContentPage
     /// Gives the map the strips the safe area holds back, by letting it hang that far
     /// past the edges of the page's content.
     /// <para>
-    /// SetUseSafeArea(false) on the page does not do this for a page inside a
+    /// SafeAreaEdges.None on the page does not do this for a page inside a
     /// NavigationPage: the navigation wraps the page in a controller of its own, and
     /// that controller holds the inset. What is left is a band of page background
     /// under the map.

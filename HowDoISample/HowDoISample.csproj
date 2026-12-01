@@ -37,9 +37,9 @@
     <ApplicationVersion>3</ApplicationVersion>
 
     <!-- A floor, not a target: it decides how old a device may be and nothing else.
-         The engine needs OpenGL ES 3.0, which iOS 13 and Android 5 both carry. -->
+         The engine needs OpenGL ES 3.0; ThinkGeo.Gpu itself asks for iOS 13 and Android 7.0. -->
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
-    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
     <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 
@@ -88,7 +88,7 @@
     directory on first run, so the samples read plain file paths.
 
     LogicalName keeps the path, because a flat bag of names could not tell
-    Shapefile/Parks.shp from TinyGeo/Parks.tgeo. Data/manifest.txt lists the files,
+    Shapefile/Zoning.shp from TinyGeo/Zoning.tgeo. Data/manifest.txt lists the files,
     since an app package cannot be enumerated at runtime: a file added under Data
     needs a line there.
   -->
@@ -108,12 +108,12 @@
   <!-- The ThinkGeo packages, from nuget.org:
 
          dotnet build HowDoISample.csproj
-         dotnet build HowDoISample.csproj -p:ThinkGeoPackageVersion=15.1.0-beta041
+         dotnet build HowDoISample.csproj -p:ThinkGeoPackageVersion=15.1.0
 
        ThinkGeoUseSource=true builds against a checkout of the SDK sources beside
        this repository instead of the packages. -->
   <PropertyGroup>
-    <ThinkGeoPackageVersion Condition="'$(ThinkGeoPackageVersion)' == ''">15.1.0-beta041</ThinkGeoPackageVersion>
+    <ThinkGeoPackageVersion Condition="'$(ThinkGeoPackageVersion)' == ''">15.1.0</ThinkGeoPackageVersion>
   </PropertyGroup>
 
   <ItemGroup>

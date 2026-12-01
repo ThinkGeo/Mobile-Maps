@@ -73,6 +73,7 @@ public class TerrainAndHillshade : SamplePage
 
         _basemap = new GpuBasemap(ImageryStyle());
         map.Basemap = _basemap;
+        SetAttribution(ImageryAttribution);
 
         // Three places on the mountain itself, close enough together that one view holds
         // all of them. A marker whose ground is hidden by terrain fades to a fifth of
@@ -198,6 +199,9 @@ public class TerrainAndHillshade : SamplePage
     private GpuBasemap _basemap;
     private RasterDemSource _dem;
 
+    /// <summary>The photograph is ThinkGeo's; the roads over it are OpenStreetMap's.</summary>
+    private const string ImageryAttribution = "Imagery \u00a9 ThinkGeo \u00b7 " + DefaultAttribution;
+
     /// <summary>
     /// Imagery over terrain, and no hillshade: a photograph already carries the
     /// shadows of the sun it was taken under, and a hillshade layer over it only
@@ -240,6 +244,7 @@ public class TerrainAndHillshade : SamplePage
             // The camera is not touched: only the style changes, so the view holds its
             // place, its scale and its tilt across the swap.
             await _basemap.SetStyleAsync(e.Value ? VectorStyle() : ImageryStyle());
+            SetAttribution(e.Value ? DefaultAttribution : ImageryAttribution);
         };
 
         return new HorizontalStackLayout
