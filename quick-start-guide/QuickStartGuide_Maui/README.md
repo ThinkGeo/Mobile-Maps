@@ -3,7 +3,7 @@
 `MauiSample` is the finished project of the MAUI quick start: a .NET MAUI page with
 ThinkGeo Cloud Maps as the base map and the world's capitals drawn over it, on the GPU.
 
-<img src="assets/quick_start_zoom.gif" width="300" alt="The finished quick start on an iPhone">
+<img src="assets/quick_start_zoom.webp" width="300" alt="The finished quick start on an iPhone">
 
 ## Run it
 
