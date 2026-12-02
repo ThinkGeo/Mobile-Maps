@@ -3,6 +3,11 @@
 Samples for ThinkGeo's map controls on mobile. `ThinkGeo.UI.Maui` puts a ThinkGeo map in a
 .NET MAUI app; the samples here show what that map can do and how little code each thing takes.
 
+Try the [How Do I gallery](HowDoISample) on your phone before reading any code:
+
+[<img src="HowDoISample/Badges/Apple_Store_Badge.png" width="180" height="60" alt="Download on the App Store">](https://apps.apple.com/us/app/thinkgeo-maps/id1559817900)
+[<img src="HowDoISample/Badges/Android_APK_Badge.png" width="180" height="60" alt="Download the APK for Android">](https://cdn.thinkgeo.com/android-packages/ThinkGeo-Maui-HowDoI-15.1.2-android-arm64.apk)
+
 ## The map is drawn on the GPU, from 15.1
 
 From version **15.1.0**, `ThinkGeo.UI.Maui` draws its map on the GPU. The map is described
