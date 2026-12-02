@@ -46,8 +46,8 @@ public class EditFeatures : SamplePage
             new ThinkGeoVectorTileSource(SampleShared.CloudApiKey)
             { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
 
-        map.CenterPoint = new PointShape(-10778000, 3912000);
-        map.MapScale = 77000;
+        map.CenterPoint = new PointShape(-10776960, 3912000);
+        map.MapScale = 90000;
 
         var demoPolygon = new Feature("POLYGON((-10778500 3915600,-10778500 3910000,-10774040 3910000,-10774040 3915600,-10778500 3915600))");
         var demoPoint = new Feature("POINT(-10773220 3913230)");
@@ -79,15 +79,15 @@ public class EditFeatures : SamplePage
 
         map.EditOverlay.VertexMoving += EditOverlay_VertexMoving;
 
-        AddChoiceStrip(new[] { "Navigate", "Point", "Line", "Polygon", "Edit" }, 0, ChooseMode);
+        AddChoiceStrip(new[] { "Navigate", "Point", "Line", "Polygon", "Edit" }, EditIndex, ChooseMode);
 
         AddToPanel(BuildSnapRow());
         _measure = AddStatusLabel();
 
-        // The mode the strip opens on has to be the mode the map is in: the three
-        // shapes above were added through the edit overlay, and ChooseMode moves them
-        // back to the layer so that the map opens without edit handles.
-        ChooseMode(0);
+        // The sample opens editing, the thing it is about: the three shapes above are
+        // already in the edit overlay, and ChooseMode puts the strip's mode and the
+        // map's in step and draws their handles.
+        ChooseMode(EditIndex);
 
         _ = map.RefreshAsync();
     }
@@ -273,6 +273,9 @@ public class EditFeatures : SamplePage
 
         _map.TrackOverlay.TrackShapeLayer.InternalFeatures.Clear();
     }
+
+    /// <summary>The strip's "Edit" choice.</summary>
+    private const int EditIndex = 4;
 
     private void ShowMeasure(BaseShape shape) => _measure.Text = GetMeasureResult(shape);
 
