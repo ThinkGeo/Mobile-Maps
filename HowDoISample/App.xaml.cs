@@ -39,8 +39,8 @@ public partial class App
         return window;
     }
 
-    // async void: a copy that fails should stop the app where it can be seen, not vanish
-    // with an unobserved task.
+    // async void: the window is already up, so there is nothing to hand a task to. A file
+    // that cannot be copied is logged and skipped; the samples that need it say so.
     private static async void ShowMenuWhenDataIsReady(Window window)
     {
         var copied = await Task.Run(SampleData.EnsureCopiedAsync);

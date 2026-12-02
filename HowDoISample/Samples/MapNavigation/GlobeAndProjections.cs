@@ -179,7 +179,12 @@ public class GlobeAndProjections : SamplePage
         var height = widthInMeters * _map.CanvasHeight / Math.Max(1, _map.CanvasWidth);
 
         _map.MaxScale = definition == "3857" ? double.MaxValue : WorldFillScale(margin);
-        OpenOn(_map, new RectangleShape(
-            widthInMeters * -0.5, height * 0.5, widthInMeters * 0.5, height * -0.5));
+
+        // The margins are measured against the canvas the map turns in, the screen's
+        // diagonal, as WorldFillScale is, so the frame is fitted to it as well.
+        var frame = new RectangleShape(widthInMeters * -0.5, height * 0.5, widthInMeters * 0.5, height * -0.5);
+        _map.CenterPoint = frame.GetCenterPoint();
+        _map.MapScale = MapUtil.GetScale(_map.MapUnit, frame, _map.CanvasWidth, _map.CanvasHeight);
+        _ = _map.RefreshAsync();
     }
 }

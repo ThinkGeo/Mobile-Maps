@@ -134,9 +134,11 @@ public class WeatherRadar : SamplePage, IDisposable
         GC.SuppressFinalize(this);
     }
 
+    // The mosaics are released in Dispose, once the page has let its map go; the map
+    // may still be drawing them as the page disappears.
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
-        Dispose();
+        _timer?.Stop();
     }
 }

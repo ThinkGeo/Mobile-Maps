@@ -123,6 +123,10 @@ public class WeatherGrids : SamplePage, IDisposable
                 if (_grid != null) _style.RemoveGridFill(_grid);
 
                 if (_field == null) await Task.Run(LoadField);
+
+                // Sky cover was picked again while the wind was being read.
+                if (!_showingWind || _disposed) return;
+
                 _style.AddParticleFlow(_field);
                 await _basemap.SetStyleAsync(_style);
                 _timeText.Text = string.Empty;
@@ -141,11 +145,15 @@ public class WeatherGrids : SamplePage, IDisposable
                 _frameSlider.IsEnabled = true;
             }
 
+            // Wind was picked again while the forecast was being read.
+            if (_showingWind || _disposed) return;
+
             _style.AddGridFill(_grid, new GridFillStyle { ColorStops = _palette });
             await _basemap.SetStyleAsync(_style);
 
-            // Left while the forecast was being read: the timer must not start again.
-            if (_disposed) return;
+            // Left, or switched to the wind, while the style was applied: the timer must
+            // not start again.
+            if (_showingWind || _disposed) return;
 
             ShowTime((int)_frameSlider.Value);
             _playing = true;

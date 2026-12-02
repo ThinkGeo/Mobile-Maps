@@ -135,7 +135,7 @@ public static class SampleCatalog
             "AreaBaseShape", () => new ShapeOperations(),
             aliases: "buffer, simplify, rotate, scale, translate"),
         new("Shapes and Editing", "Find Features by Spatial Relation",
-            "Tap the zoning map and either the area you are standing in or everything within five hundred metres lights up",
+            "Tap the zoning map and either the area the tap falls in or everything within five hundred metres lights up",
             "QueryTools.GetFeaturesContaining", () => new FindFeaturesBySpatialRelation(),
             aliases: "spatial query, contains, within distance, zoning, QueryTools, tap"),
     };

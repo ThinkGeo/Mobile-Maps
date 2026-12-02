@@ -70,5 +70,6 @@ dotnet build HowDoISample.csproj -f net10.0-windows10.0.19041.0
 The samples carry a ThinkGeo Cloud key for evaluation. Sign up at
 [https://cloud.thinkgeo.com](https://cloud.thinkgeo.com) for a key of your own.
 
-New to ThinkGeo on MAUI? The [quick start](../quick-start-guide/QuickStartGuide_Maui_VS) puts a
-first map on a page in seven steps.
+New to ThinkGeo on MAUI? The [quick start guide](https://docs.thinkgeo.com/products/mobile-maps/quickstart/)
+puts a first map on a page; its finished project is in
+[`quick-start-guide`](../quick-start-guide/QuickStartGuide_Maui_VS).

@@ -8,7 +8,7 @@ namespace HowDoISample.Samples;
 /// A map with no network at all: tiles read from an archive file on the device.
 /// MBTiles and PMTiles, vector and raster - the renderer never learns which.
 /// </summary>
-public class OfflineTiles : SamplePage
+public class OfflineTiles : SamplePage, IDisposable
 {
     private static readonly string[] Archives =
     {
@@ -20,6 +20,14 @@ public class OfflineTiles : SamplePage
 
     private MapView _map;
     private Label _status;
+
+    // The archive on the map. A basemap leaves its sources open when it is disposed,
+    // so the page closes the archive itself when it is replaced or the page is left.
+    private IDisposable _archive;
+
+    // Counts the taps on the strip, so an archive that opens after a later tap is not
+    // put on the map over it.
+    private int _request;
 
     protected override void BuildMap(MapView map)
     {
@@ -38,12 +46,22 @@ public class OfflineTiles : SamplePage
     /// </summary>
     private async Task ShowAsync(int index)
     {
+        var request = ++_request;
+
         try
         {
-            var (style, extent) = await OpenAsync(index);
+            var (style, extent, archive) = await OpenAsync(index);
+            if (request != _request)
+            {
+                archive.Dispose();
+                return;
+            }
+
             var previous = _map.Basemap;
             _map.Basemap = new GpuBasemap(style);
             previous?.Dispose();
+            _archive?.Dispose();
+            _archive = archive;
             OpenOn(_map, extent);
 
             // The status line is only for a failure.
@@ -51,6 +69,8 @@ public class OfflineTiles : SamplePage
         }
         catch (Exception exception)
         {
+            if (request != _request) return;
+
             // Without the archive there is nothing to draw, and saying so beats an
             // empty window.
             _status.Text = "Unavailable: " + exception.Message.Split('\n')[0];
@@ -61,7 +81,7 @@ public class OfflineTiles : SamplePage
     }
 
     /// <summary>The line that differs: which class reads which archive.</summary>
-    private static async Task<(MapStyle Style, RectangleShape Extent)> OpenAsync(int index)
+    private static async Task<(MapStyle Style, RectangleShape Extent, IDisposable Archive)> OpenAsync(int index)
     {
         switch (index)
         {
@@ -71,7 +91,8 @@ public class OfflineTiles : SamplePage
                 await tiles.OpenAsync();
                 return (
                     new MapStyle(File.ReadAllText(Data("Mbtiles", "style.json")), tiles),
-                    tiles.GetBoundingBox());
+                    tiles.GetBoundingBox(),
+                    tiles);
             }
 
             case 1:
@@ -80,7 +101,8 @@ public class OfflineTiles : SamplePage
                 await tiles.OpenAsync();
                 return (
                     new MapStyle(File.ReadAllText(Data("Pmtiles", "style.json")), tiles),
-                    tiles.GetBoundingBox());
+                    tiles.GetBoundingBox(),
+                    tiles);
             }
 
             // The raster archives are opened before they are handed over: open is where
@@ -90,16 +112,22 @@ public class OfflineTiles : SamplePage
             {
                 var tiles = new MbTilesRasterTileSource(Data("Mbtiles", "test.mbtiles"));
                 await tiles.OpenAsync();
-                return (new MapStyle().AddRaster(tiles), MaxExtents.SphericalMercator);
+                return (new MapStyle().AddRaster(tiles), MaxExtents.SphericalMercator, tiles);
             }
 
             default:
             {
                 var tiles = new PmTilesRasterTileSource(Data("Pmtiles", "stamen_toner.pmtiles"));
                 await tiles.OpenAsync();
-                return (new MapStyle().AddRaster(tiles), MaxExtents.SphericalMercator);
+                return (new MapStyle().AddRaster(tiles), MaxExtents.SphericalMercator, tiles);
             }
         }
+    }
+
+    public void Dispose()
+    {
+        _archive?.Dispose();
+        _archive = null;
     }
 
     private static string Data(params string[] parts)

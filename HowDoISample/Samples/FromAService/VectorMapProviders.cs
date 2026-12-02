@@ -63,6 +63,10 @@ public class VectorMapProviders : SamplePage
     private MapView _map;
     private Label _status;
 
+    // Counts the taps on the strip. A style that has to be downloaded can arrive after
+    // a later tap, and then the map belongs to the later one.
+    private int _request;
+
     protected override void BuildMap(MapView map)
     {
         _map = map;
@@ -78,6 +82,8 @@ public class VectorMapProviders : SamplePage
 
     private async Task ShowAsync(int index)
     {
+        var request = ++_request;
+
         try
         {
             var provider = Providers[index];
@@ -105,6 +111,7 @@ public class VectorMapProviders : SamplePage
                 await _map.Basemap.SetStyleAsync(style);
             }
 
+            if (request != _request) return;
             Arrive(index);
 
             // What is on the screen.
@@ -116,6 +123,7 @@ public class VectorMapProviders : SamplePage
         }
         catch (Exception exception)
         {
+            if (request != _request) return;
             _status.Text = "Unavailable: " + exception.Message.Split('\n')[0];
         }
 

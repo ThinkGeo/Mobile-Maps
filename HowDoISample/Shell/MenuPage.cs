@@ -121,7 +121,16 @@ public class MenuPage : ContentPage
 
         // A sample holds a GL surface and tile sources, so it is built when opened
         // and torn down when left - never cached.
-        await Navigation.PushAsync(entry.CreateTitledPage());
+        try
+        {
+            await Navigation.PushAsync(entry.CreateTitledPage());
+        }
+        catch (Exception exception)
+        {
+            // A sample that cannot be built - its data missing, say - leaves the menu up.
+            Console.WriteLine($"[HowDoI] '{entry.Title}' did not open: {exception}");
+            await DisplayAlertAsync(entry.Title, "This sample could not be opened: " + exception.Message.Split('\n')[0], "OK");
+        }
     }
 }
 

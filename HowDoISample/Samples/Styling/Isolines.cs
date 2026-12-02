@@ -118,7 +118,7 @@ public class Isolines : SamplePage
         Grid.SetColumn((BindableObject)bands, 1);
         AddToPanel(row);
 
-        ApplyIsolines();
+        _ = ApplyIsolinesAsync();
         _ = map.RefreshAsync();
 
     }
@@ -148,7 +148,7 @@ public class Isolines : SamplePage
             do
             {
                 _moved = false;
-                ApplyIsolines();
+                await ApplyIsolinesAsync();
 
                 // Lets the frame the rebuild produced reach the screen before the next
                 // one is started, so a drag animates instead of landing in one jump.
@@ -156,13 +156,18 @@ public class Isolines : SamplePage
             }
             while (_moved);
         }
+        catch (Exception exception)
+        {
+            // A rebuild that fails leaves the isolines that were drawn last.
+            Console.WriteLine($"[HowDoI] isolines not rebuilt: {exception.Message}");
+        }
         finally
         {
             _rebuilding = false;
         }
     }
 
-    private void ApplyIsolines()
+    private async Task ApplyIsolinesAsync()
     {
         // Breaks over the data, coloured light blue to red.
         var levels = IsoLineLayer.GetIsoLineLevels(_points, _levelCount);
@@ -186,9 +191,8 @@ public class Isolines : SamplePage
 
         _isolineSource = new PointValueSource(_points) { Power = Power, SearchRadius = SearchRadius };
         _style.AddIsolines(_isolineSource, display);
-        _ = _basemap.SetStyleAsync(_style);
-
-        _ = _map.RefreshAsync();
+        // SetStyleAsync redraws the map itself, so no RefreshAsync follows it.
+        await _basemap.SetStyleAsync(_style);
     }
 
     private static Dictionary<PointShape, double> LoadCsv(string path)

@@ -15,7 +15,7 @@ public class RasterMapProviders : SamplePage
     // OpenStreetMap's tile policy asks every application for a clear, unique user
     // agent that names it - a library default is blocked. It also asks for the credit
     // on the map, which the page carries, and forbids caching the tiles for offline
-    // use, which is why this one cell alone is given no FileTileCache.
+    // use, so its source is given no FileTileCache.
     private const string UserAgent = "ThinkGeo Maps sample gallery (support@thinkgeo.com)";
 
     /// <summary>
@@ -39,6 +39,10 @@ public class RasterMapProviders : SamplePage
 
     private MapView _map;
     private Label _status;
+
+    // Counts the taps on the strip. A service can take seconds to answer, so a tap that
+    // finishes after a later one has been made leaves the map to the later one.
+    private int _request;
 
     protected override void BuildMap(MapView map)
     {
@@ -115,6 +119,8 @@ public class RasterMapProviders : SamplePage
 
     private async Task ShowAsync(int index)
     {
+        var request = ++_request;
+
         try
         {
             var source = OpenChosen(index);
@@ -148,7 +154,9 @@ public class RasterMapProviders : SamplePage
                 await _map.Basemap.SetStyleAsync(style);
             }
 
+            if (request != _request) return;
             await ArriveAsync(index, source);
+            if (request != _request) return;
 
             // What is on the screen.
             _status.Text = Providers[index].Shows;
@@ -158,6 +166,7 @@ public class RasterMapProviders : SamplePage
         }
         catch (Exception exception)
         {
+            if (request != _request) return;
             _status.Text = "Unavailable: " + exception.Message.Split('\n')[0];
         }
 
@@ -183,7 +192,7 @@ public class RasterMapProviders : SamplePage
             await wmts.OpenAsync();
             var boundingBox = wmts.GetBoundingBox();
             _map.CenterPoint = boundingBox.GetCenterPoint();
-            _map.MapScale = MapUtil.GetScale(_map.MapUnit, boundingBox, _map.CanvasWidth, _map.CanvasHeight);
+            _map.MapScale = MapUtil.GetScale(_map.MapUnit, boundingBox, _map.Width, _map.Height);
             return;
         }
 

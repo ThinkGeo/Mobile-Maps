@@ -284,7 +284,7 @@ public class GpsNavigation : SamplePage, IDisposable
 
                 // 1.5 times the scale that fits the route, so the whole drive has room
                 // around it.
-                var scale = MapUtil.GetScale(_map.MapUnit, boundingBox, _map.CanvasWidth, _map.CanvasHeight) * 1.5;
+                var scale = MapUtil.GetScale(_map.MapUnit, boundingBox, _map.Width, _map.Height) * 1.5;
                 await _map.ZoomToExtentAsync(boundingBox.GetCenterPoint(), scale, 0);
                 await _map.RefreshAsync();
             }

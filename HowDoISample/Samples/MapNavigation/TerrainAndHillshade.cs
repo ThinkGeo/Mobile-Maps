@@ -87,7 +87,7 @@ public class TerrainAndHillshade : SamplePage
         map.TiltAngle = EntranceFromTilt;
         map.MapRotation = EntranceFromRotation;
         _ = map.RefreshAsync();
-        _ = RunEntranceAsync(map);
+        _ = RunEntranceAsync(map, _entrance.Token);
     }
 
     /// <summary>
@@ -135,16 +135,30 @@ public class TerrainAndHillshade : SamplePage
     /// cubic ease-out. Driven here rather than through ZoomToAsync because that
     /// animates the extent, and the extent is already where it belongs.
     /// </summary>
-    private static async Task RunEntranceAsync(MapView map)
+    private static async Task RunEntranceAsync(MapView map, CancellationToken cancellationToken)
     {
         const int steps = 48;
         const int frameMs = 16;
 
+        try
+        {
+            await RunEntranceStepsAsync(map, steps, frameMs, cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            // The page was left before the camera settled.
+        }
+    }
+
+    private static async Task RunEntranceStepsAsync(MapView map, int steps, int frameMs, CancellationToken cancellationToken)
+    {
         // Long enough for the first tiles, so the animation is not spent on an empty map.
-        await Task.Delay(900);
+        await Task.Delay(900, cancellationToken);
 
         for (var i = 1; i <= steps; i++)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             var t = (double)i / steps;
             var eased = 1d - Math.Pow(1d - t, 3d);   // cubic ease-out
 
@@ -154,9 +168,10 @@ public class TerrainAndHillshade : SamplePage
                 map.MapRotation = EntranceFromRotation * (1d - eased);
             });
 
-            await Task.Delay(frameMs);
+            await Task.Delay(frameMs, cancellationToken);
         }
 
+        cancellationToken.ThrowIfCancellationRequested();
         await MainThread.InvokeOnMainThreadAsync(async () =>
         {
             map.TiltAngle = StartTilt;
@@ -167,6 +182,15 @@ public class TerrainAndHillshade : SamplePage
 
     private GpuBasemap _basemap;
     private RasterDemSource _dem;
+
+    // Stops the opening camera move when the page is left before it ends.
+    private readonly CancellationTokenSource _entrance = new();
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        _entrance.Cancel();
+    }
 
     /// <summary>The photograph is ThinkGeo's; the roads over it are OpenStreetMap's.</summary>
     private const string ImageryAttribution = "Imagery \u00a9 ThinkGeo \u00b7 " + DefaultAttribution;
@@ -211,8 +235,15 @@ public class TerrainAndHillshade : SamplePage
         {
             // The camera is not touched: only the style changes, so the view holds its
             // place, its scale and its tilt across the swap.
-            await _basemap.SetStyleAsync(e.Value ? VectorStyle() : ImageryStyle());
-            SetAttribution(e.Value ? DefaultAttribution : ImageryAttribution);
+            try
+            {
+                await _basemap.SetStyleAsync(e.Value ? VectorStyle() : ImageryStyle());
+                SetAttribution(e.Value ? DefaultAttribution : ImageryAttribution);
+            }
+            catch (Exception)
+            {
+                // The style could not be loaded; the map keeps the one it had.
+            }
         };
 
         return new HorizontalStackLayout

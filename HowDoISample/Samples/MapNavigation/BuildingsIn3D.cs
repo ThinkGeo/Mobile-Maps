@@ -419,7 +419,14 @@ public class BuildingsIn3D : ContentPage
             // The camera is not touched: the style is what changes, so the view holds
             // its place, its scale and its tilt across the swap. SetStyleAsync redraws
             // the map itself, so no RefreshAsync follows it.
-            await _basemap.SetStyleAsync(StyleFor(_dark));
+            try
+            {
+                await _basemap.SetStyleAsync(StyleFor(_dark));
+            }
+            catch (Exception)
+            {
+                // The style could not be loaded; the map keeps the theme it had.
+            }
         };
 
         var card = new HorizontalStackLayout

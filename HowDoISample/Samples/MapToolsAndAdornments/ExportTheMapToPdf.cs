@@ -101,12 +101,12 @@ public class ExportTheMapToPdf : SamplePage
 
         try
         {
-            var extent = MapUtil.GetExtentFromCenterPoint(_map.CenterPoint, _map.CanvasWidth, _map.CanvasHeight, _map.MapScale, _map.MapUnit);
+            var extent = MapUtil.GetExtentFromCenterPoint(_map.CenterPoint, _map.Width, _map.Height, _map.MapScale, _map.MapUnit);
             var sheet = Sheets[_sheet];
             var path = Path.Combine(FileSystem.CacheDirectory, "map.pdf");
 
             var watch = Stopwatch.StartNew();
-            await Task.Run(() => ExportAsync(extent, sheet, path));
+            await Task.Run(() => WritePdfAsync(extent, sheet, path));
             watch.Stop();
 
             var size = new FileInfo(path).Length / 1024d;
@@ -134,7 +134,7 @@ public class ExportTheMapToPdf : SamplePage
     /// The layout and the export: one sheet, the map on it with a title over and a
     /// scale under, written to a PDF.
     /// </summary>
-    private static async Task ExportAsync(RectangleShape extent, Sheet sheet, string path)
+    private static async Task WritePdfAsync(RectangleShape extent, Sheet sheet, string path)
     {
         var page = new PagePrinterLayoutAsyncLayer(sheet.Size, sheet.Orientation);
         var paper = page.GetPosition(PrintingUnit.Inch);

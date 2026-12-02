@@ -236,6 +236,11 @@ public class ShapeOperations : SamplePage
             }
             while (_moved);
         }
+        catch (Exception exception)
+        {
+            // An operation that fails for this value leaves the last result drawn.
+            Console.WriteLine($"[HowDoI] shape operation failed: {exception.Message}");
+        }
         finally
         {
             _rebuilding = false;
@@ -248,14 +253,26 @@ public class ShapeOperations : SamplePage
         var first = _pieces[0];
         var shape = first.GetShape();
 
+        // The map is in Web Mercator, whose metres are stretched away from the equator,
+        // so the slider's ground metres are turned into map metres here.
+        var mapMeters = MercatorMeters(value, shape.GetCenterPoint());
+
         return operation switch
         {
-            0 => shape.Buffer(value, GeographyUnit.Meter, DistanceUnit.Meter),
-            1 => AreaBaseShape.Simplify((AreaBaseShape)shape, value, SimplificationType.DouglasPeucker),
+            0 => shape.Buffer(mapMeters, GeographyUnit.Meter, DistanceUnit.Meter),
+            1 => AreaBaseShape.Simplify((AreaBaseShape)shape, mapMeters, SimplificationType.DouglasPeucker),
             2 => BaseShape.Rotate(shape, shape.GetCenterPoint(), (float)value),
             3 => BaseShape.ScaleTo(shape, value / 100),
-            _ => BaseShape.TranslateByOffset(shape, value, value, GeographyUnit.Meter, DistanceUnit.Meter),
+            // Diagonally, north-east: the offset is the length of the move.
+            _ => BaseShape.TranslateByOffset(shape, mapMeters / Math.Sqrt(2), mapMeters / Math.Sqrt(2), GeographyUnit.Meter, DistanceUnit.Meter),
         };
+    }
+
+    /// <summary>Map metres for a distance on the ground at a Web Mercator point.</summary>
+    private static double MercatorMeters(double groundMeters, PointShape point)
+    {
+        var latitude = Math.Atan(Math.Sinh(point.Y / 6378137.0));
+        return groundMeters / Math.Cos(latitude);
     }
 
     /// <summary>Puts the shape it worked on and the shape it returned on the map.</summary>

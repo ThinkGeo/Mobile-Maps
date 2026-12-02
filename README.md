@@ -42,7 +42,7 @@ stack of overlays, with no `GpuBasemap`. The samples written for it are kept at 
 
 | Folder | |
 |---|---|
-| [`quick-start-guide`](quick-start-guide/QuickStartGuide_Maui_VS) | The place to start: the finished project of the [quick start guide](https://docs-v15.thinkgeo.com/products/mobile-maps/quickstart/), a map and a shapefile on a page. |
+| [`quick-start-guide`](quick-start-guide/QuickStartGuide_Maui_VS) | The place to start: the finished project of the [quick start guide](https://docs.thinkgeo.com/products/mobile-maps/quickstart/), a map and a shapefile on a page. |
 | [`HowDoISample`](HowDoISample) | The how-do-I gallery: 25 samples, one for each thing the map can do. |
 
 ## The how-do-I gallery
@@ -103,7 +103,7 @@ how-do-I sample for native iOS is kept with the 15.0.1 samples:
 
 ## More
 
-- Documentation: [https://docs-v15.thinkgeo.com](https://docs-v15.thinkgeo.com). The mobile
-  [quick start](https://docs-v15.thinkgeo.com/products/mobile-maps/quickstart/) there builds the
+- Documentation: [https://docs.thinkgeo.com](https://docs.thinkgeo.com). The mobile
+  [quick start](https://docs.thinkgeo.com/products/mobile-maps/quickstart/) there builds the
   project in [`quick-start-guide`](quick-start-guide/QuickStartGuide_Maui_VS) step by step.
 - Questions: [https://community.thinkgeo.com](https://community.thinkgeo.com)

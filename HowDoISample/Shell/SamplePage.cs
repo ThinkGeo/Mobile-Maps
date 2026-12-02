@@ -373,13 +373,16 @@ public abstract class SamplePage : ContentPage
 
         void Fit()
         {
-            map.MapScale = MapUtil.GetScale(map.MapUnit, extent, map.CanvasWidth, map.CanvasHeight);
+            // The view's own size, not CanvasWidth and CanvasHeight: with rotation on those
+            // are the side of the square the map turns in, the screen's diagonal, and an
+            // extent fitted to them runs off the sides of a phone.
+            map.MapScale = MapUtil.GetScale(map.MapUnit, extent, map.Width, map.Height);
             _ = map.RefreshAsync();
         }
 
         // BuildMap is itself called from a SizeChanged, so the view usually has its
         // size already and no further event is owed.
-        if (map.CanvasWidth > 0 && map.CanvasHeight > 0)
+        if (map.Width > 0 && map.Height > 0)
         {
             Fit();
             return;
@@ -387,7 +390,7 @@ public abstract class SamplePage : ContentPage
 
         void FitWhenSized(object sender, EventArgs e)
         {
-            if (map.CanvasWidth <= 0 || map.CanvasHeight <= 0) return;
+            if (map.Width <= 0 || map.Height <= 0) return;
 
             map.SizeChanged -= FitWhenSized;
             Fit();
