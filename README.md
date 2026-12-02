@@ -1,97 +1,114 @@
-# ThinkGeo Maui Maps
+# ThinkGeo Mobile Maps
 
-This repository is dedicated to providing samples and documentation for ThinkGeo's MAUI Components. ThinkGeo MAUI's official release date was May 1st, 2024, coinciding with the end of Microsoft's support for Xamarin.
+Samples for ThinkGeo's map controls on mobile. `ThinkGeo.UI.Maui` puts a ThinkGeo map in a
+.NET MAUI app; the samples here show what that map can do and how little code each thing takes.
 
-We are continuously making improvements to the SDK / adding more samples. 
+Try the [How Do I gallery](HowDoISample) on your phone before reading any code:
 
-## ThinkGeo Maui HowDoI Sample:
-#### Design Philosophy: Streamlined for Simplicity
-1. Avoids the use of MVVM patterns
-2. Excludes third-party NuGet packages
-3. Initializes by copying sample data to the AppData folder on first run
-    - Ensures data consistency across platforms
-    - Optimizes compatibility with ThinkGeo APIs
-4. Implementation Notes:
-    - No modifications needed in the Platforms folder; stick to default settings.
-    - Retain default settings in MauiProgram.cs.
-    - Contains comments to suppress Resharper warnings.
+[<img src="HowDoISample/Badges/Apple_Store_Badge.png" width="180" height="60" alt="Download on the App Store">](https://apps.apple.com/us/app/thinkgeo-maps/id1559817900)
+[<img src="HowDoISample/Badges/Android_APK_Badge.png" width="180" height="60" alt="Download the APK for Android">](https://cdn.thinkgeo.com/android-packages/ThinkGeo-Maui-HowDoI-15.1.2-android-arm64.apk)
 
+## The map is drawn on the GPU, from 15.1
 
-### Development Environment Compatibility
-- **Visual Studio on Windows**: Target options include Windows, Android, and iOS (via a connected Mac machine).
-- **Rider on MacOS**: Supports targeting iOS, Android, and MacCatalyst.
+From version **15.1.0**, `ThinkGeo.UI.Maui` draws its map on the GPU. The map is described
+by one `MapStyle` and handed to the map view as a `GpuBasemap`:
 
-## ThinkGeo.UI.Maui Key Features 
+```csharp
+// MauiProgram.cs
+builder
+    .UseMauiApp<App>()
+    .UseThinkGeoGpu();
 
-### 1. Comprehensive Support for Multiple Platforms
+// the page that holds the map
+var style = new MapStyle(ThinkGeoVectorStyles.Light,
+    new ThinkGeoVectorTileSource("your ThinkGeo Cloud API key"));
 
-1. Requires .Net 8.0
-2. Supports iOS, Android, Windows, and MacCatalyst platforms
-3. Relies on the same ThinkGeo.Core as other ThinkGeo products
-4. Easy to use, no need to write platform specific code. 
-5. Currently in beta. Version 13.3 will be aligned with other ThinkGeo products by May 1st, 2024.
-
-### 2. Live XAML Updates (Visual Studio)
-Observe real-time changes in XAML during development.
-
-### 3. Enhanced Animation Capabilities
-
-Each zooming function is awaitable and supports various AnimationSettings, including:
-- **AnimationLength**: Defaults to 150 milliseconds.
-- **EasingType**: Set to CubicInOut by default.
-- **AnimationType**: Enum with two options—DrawAfterAnimation (default) and DrawWithAnimation. Below is a diagram illustrating the difference between these two options.
-
-```mermaid
-graph TD;
-    A[Zoom to Extent] --> B[Zooming Animation on UI Thread];
-    B --> C[Draw on Background Thread];
-    C --> D[Post the new tiles on the map];
-
-    A1[Zoom to Extent] --> B1[Zooming Animation on UI Thread];
-    A1 --> C1[Draw on Background Thread];
-    B1 --> D1[Post the new tiles on the map];
-    C1 --> D1;
-
+MapView.MapUnit = GeographyUnit.Meter;
+MapView.Basemap = new GpuBasemap(style);
+await MapView.RefreshAsync();
 ```
-Customize default AnimationSettings or apply specific settings to individual methods.
 
-## 4. Responsive and Flexible APIs
-- Awaitable Methods: Every zooming method is awaitable and supports CancellationToken for operation cancellation. This responsiveness extends to system operations like map double-tapping.
-- Debugging Tools: Access internal information for debugging purposes.
-- Enhanced Control: Utilize the OverlaysRenderSequenceType enum to control whether overlays are rendered sequentially or concurrently.
+A map drawn this way can be tilted and rotated, and it is what 3D buildings, terrain, the globe,
+heatmaps, isolines and animated weather grids are built on - each of them is a sample in the
+gallery below. Markers, popups, adornments and the drawing and editing overlays are drawn above the
+GPU basemap, as they were above the earlier one.
 
+| | |
+|---|---|
+| Packages | `ThinkGeo.UI.Maui` and `ThinkGeo.Gpu`, on [nuget.org](https://www.nuget.org/packages/ThinkGeo.UI.Maui). Everything in this repository is built against **15.1.0**. |
+| Platforms | The GPU map runs on iOS, Android and Windows. |
+| Requires | .NET 10 with the MAUI workload. The samples set iOS 15, Android 5.0 (API 21) and Windows 10 version 1809 as their minimums. |
 
-## Transition Guidance for Existing ThinkGeo Users
+Up to 15.0.1, ThinkGeo drew the MAUI map with the earlier renderer, in which a map is a
+stack of overlays, with no `GpuBasemap`. The samples written for it are kept at the tag
+[`v15.0.1`](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/v15.0.1).
 
-- Seamless transition with the same ThinkGeo.Core.
-- From CurrentExtent to CenterPoint, Scale, and RotationAngle.
-- Transition from MapView.ZoomLevelSet to TileOverlay.ZoomLevelSet.
-- Increased reliance on XAML and data binding for map configurations.
+## What is here
 
+| Folder | |
+|---|---|
+| [`quick-start-guide`](quick-start-guide/QuickStartGuide_Maui) | The place to start: the finished project of the [quick start guide](https://docs.thinkgeo.com/products/mobile-maps/quickstart/), a map and a shapefile on a page. |
+| [`HowDoISample`](HowDoISample) | The How Do I gallery: 25 samples, one for each thing the map can do. |
 
-## Overlays
+## The How Do I Gallery
 
-```mermaid
-graph TD;
-    O1[Microsoft.Maui.Controls.AbsoluteLayout]-->A1
-    A1[Overlay] --> B11[GeoContentViewOverlay : INonRotatable];
-    A1[Overlay] --> B12[GraphicsViewOverlay];
-    A1[Overlay] --> B13[TileOverlay];
-    B11-->C111[PopupOverlay];
-    B11-->C112[PopupOverlay];
-    B12-->C121[LayerGraphicsViewOverlay];
-    B12-->C122[LayerNonRotationGraphicsViewOverlay:INonRotatable];
-    B12-->C123[InteractiveOverlay];
-    B13-->C131[ProgressiveTileOverlay];
-    B13-->C132[WebBasedTileOverlay];
-    B13-->C133[LayerOverlay];
-    C123-->D1211[TrackInteractiveOverlay]
-    C123-->D1212[EditInteractiveOverlay]
-    C132-->D1321[WmsOverlay]
-    C132-->D1322[XyzTileOverly]
-    C132-->D1323[ThinkGeoCloudVectorMapsOverlay]
-    D1322-->E13221[ThinkGeoCloudRasterMapsOverlay]
+`HowDoISample/HowDoISample.sln` is one MAUI app with a menu of 25 samples. Every one of them draws
+its map through `GpuBasemap`.
 
-    style A1 fill:#f9f,stroke:#333,stroke-width:4px
+| Buildings in 3D | Terrain and Hillshade | Weather Grids | Heatmap |
+|---|---|---|---|
+| <img src="HowDoISample/Screenshots/Buildings-in-3D.gif" width="180" alt="Buildings in 3D"> | <img src="HowDoISample/Screenshots/Terrain-and-Hillshade.gif" width="180" alt="Terrain and Hillshade"> | <img src="HowDoISample/Screenshots/Weather-Grids.gif" width="180" alt="Weather Grids"> | <img src="HowDoISample/Screenshots/Heatmap.gif" width="180" alt="Heatmap"> |
 
+More screenshots, and a link to each sample's source, are in the gallery's
+[README](HowDoISample/README.md).
+
+| Group | Samples |
+|---|---|
+| Map Navigation | Buildings in 3D, Terrain and Hillshade, GPS Navigation, Restrict Map Extent, Globe and Projections |
+| From a Service | Vector Map Providers, Raster Map Providers, Live Flights, Weather Radar |
+| Your Data | Vector File Formats, Offline Tiles |
+| Styling | Render Points, Lines and Polygons, Heatmap, Isolines, Weather Grids |
+| Markers and Popups | Markers, Popups, Cluster Markers |
+| Map Tools and Adornments | Scale Line and Scale Bar, Graticule Lines and Legend, Export the Map to PDF |
+| Shapes and Editing | Measure Distance and Area, Edit Features, Shape Operations, Find Features by Spatial Relation |
+
+The source is laid out the way the menu is. Each sample is one C# file, in a folder named after its
+group and with a name taken from its title: *Map Navigation > Buildings in 3D* is
+`HowDoISample/Samples/MapNavigation/BuildingsIn3D.cs`. A sample has no XAML, no view model and no
+third-party NuGet packages, so the file is the whole of it. The menu itself is the list in
+`HowDoISample/Shell/SampleCatalog.cs`.
+
+### Building it
+
+Open `HowDoISample/HowDoISample.sln` in Visual Studio or Rider, pick a device and run. From a
+command line:
+
+```sh
+dotnet build HowDoISample/HowDoISample.csproj -f net10.0-ios
+dotnet build HowDoISample/HowDoISample.csproj -f net10.0-android36.0
+dotnet build HowDoISample/HowDoISample.csproj -f net10.0-windows10.0.19041.0
 ```
+
+- The project builds against the published NuGet packages, so a clone of this repository is all it
+  needs. The sample data is in `HowDoISample/Data` and is packaged into the app.
+- The Windows head is part of the project only on a Windows machine. It is unpackaged, so it runs
+  from the build output or with F5.
+- [`HowDoISample/Tools`](HowDoISample/Tools) has the scripts that open a sample by name on a
+  simulator or an emulator and take a screenshot of it.
+
+The samples carry a ThinkGeo Cloud key for evaluation. Sign up at
+[https://cloud.thinkgeo.com](https://cloud.thinkgeo.com) for a key of your own.
+
+## Native iOS and Android
+
+`ThinkGeo.UI.iOS` and `ThinkGeo.UI.Android`, the map controls for apps that do not use MAUI, are
+maintained and released alongside `ThinkGeo.UI.Maui`. Their samples are not in this branch; the
+How Do I sample for native iOS is kept with the 15.0.1 samples:
+[ThinkGeo.UI.iOS How Do I sample](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/v15.0.1/Legacy/ThinkGeo.UI.iOS).
+
+## More
+
+- Documentation: [https://docs.thinkgeo.com](https://docs.thinkgeo.com). The mobile
+  [quick start](https://docs.thinkgeo.com/products/mobile-maps/quickstart/) there builds the
+  project in [`quick-start-guide`](quick-start-guide/QuickStartGuide_Maui) step by step.
+- Questions: [https://community.thinkgeo.com](https://community.thinkgeo.com)

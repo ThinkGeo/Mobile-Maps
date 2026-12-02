@@ -1,0 +1,81 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net10.0-ios;net10.0-android36.0</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>MauiSample</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Display name -->
+		<ApplicationTitle>MauiSample</ApplicationTitle>
+
+		<!-- App Identifier, as Info.plist and AndroidManifest.xml give it -->
+		<ApplicationId Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">mauidemo.thinkgeo.com.ios</ApplicationId>
+		<ApplicationId Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'ios'">mauidemo.thinkgeo.com.android</ApplicationId>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<!-- Mono's concurrent GC crashes Android Release builds under heavy allocation: https://github.com/dotnet/runtime/issues/123537 -->
+		<AndroidEnableSGenConcurrent>false</AndroidEnableSGenConcurrent>
+	</PropertyGroup>
+
+	<!-- The iOS simulator on Apple Silicon cannot JIT, and not every library the map uses has an
+	     ahead-of-time image for it. The interpreter runs those instead of the app stopping at launch.
+	     A device build is unaffected. -->
+	<PropertyGroup Condition="$(RuntimeIdentifier.Contains('simulator'))">
+		<UseInterpreter>true</UseInterpreter>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" />
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Remove="AppData\WorldCapitals.dbf" />
+	  <None Remove="AppData\WorldCapitals.ids" />
+	  <None Remove="AppData\WorldCapitals.idx" />
+	  <None Remove="AppData\WorldCapitals.shp" />
+	  <None Remove="AppData\WorldCapitals.shx" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Include="AppData\WorldCapitals.dbf" />
+	  <EmbeddedResource Include="AppData\WorldCapitals.ids" />
+	  <EmbeddedResource Include="AppData\WorldCapitals.idx" />
+	  <EmbeddedResource Include="AppData\WorldCapitals.shp" />
+	  <EmbeddedResource Include="AppData\WorldCapitals.shx" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<!-- ThinkGeo.UI.Maui is the map control; ThinkGeo.Gpu is the engine that draws it. -->
+		<PackageReference Include="ThinkGeo.UI.Maui" Version="15.1.0" />
+		<PackageReference Include="ThinkGeo.Gpu" Version="15.1.0" />
+	</ItemGroup>
+
+</Project>

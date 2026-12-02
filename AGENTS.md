@@ -9,11 +9,11 @@ Repository root: `.`
 ## 2) Common Solutions
 
 - `HowDoISample/HowDoISample.sln`
-- `quick-start-guide/QuickStartGuide_Maui_VS/MauiSample.sln`
+- `quick-start-guide/QuickStartGuide_Maui/MauiSample.sln`
 
 ## 3) Main Areas
 
-- How-do-I samples: `HowDoISample`
+- How Do I samples: `HowDoISample`
 - Quick start content: `quick-start-guide`
 
 ## 4) Typical Validation
