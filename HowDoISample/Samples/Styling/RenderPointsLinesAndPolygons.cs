@@ -94,8 +94,8 @@ public class RenderPointsLinesAndPolygons : SamplePage
         map.MapUnit = GeographyUnit.Meter;
 
         // The shapefiles are in Texas North Central feet (EPSG:2276); reproject to
-        // the map's EPSG:3857. Every restyle passes this same source: a document on
-        // its own has no data to draw.
+        // the map's EPSG:3857. The style document names the layers; this source is
+        // what gives them data to draw.
         var tiles = new FeatureSourceVectorTileSource();
         foreach (var file in new[] { "Parks.shp", "Streets.shp", "Hotels.shp" })
         {
@@ -106,6 +106,9 @@ public class RenderPointsLinesAndPolygons : SamplePage
         }
 
         map.Basemap = new GpuBasemap(new MapStyle(StyleJson, tiles));
+
+        // Only the city's own shapefiles are on this map, none of OpenStreetMap's data.
+        SetAttribution("Sample data: Frisco, Texas");
         map.CenterPoint = new PointShape(-10777290, 3908740);
         map.MapScale = 9000;
         _ = map.RefreshAsync();

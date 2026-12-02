@@ -53,6 +53,7 @@ public class LiveFlights : SamplePage, IDisposable
     private DateTime _lastTick;
     private MapView _map;
     private Label _status;
+    private bool _disposed;
 
     /// <summary>
     /// How much faster than real time the sky moves, and where the slider opens.
@@ -107,6 +108,10 @@ public class LiveFlights : SamplePage, IDisposable
             _status.Text = "No aircraft reported. Try again later.";
             return;
         }
+
+        // The page may have been left while the sky was on its way: a timer started now
+        // would tick on, against a map that is gone, until the app closes.
+        if (_disposed) return;
 
         _status.Text = FormattableString.Invariant($"{_flights.Length} aircraft airborne right now");
         _lastTick = DateTime.UtcNow;
@@ -232,6 +237,7 @@ public class LiveFlights : SamplePage, IDisposable
 
     public void Dispose()
     {
+        _disposed = true;
         _timer?.Stop();
         GC.SuppressFinalize(this);
     }

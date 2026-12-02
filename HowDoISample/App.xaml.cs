@@ -29,18 +29,31 @@ public partial class App
 
     protected override Window CreateWindow(IActivationState activationState)
     {
-        // Before any page: a sample's constructor may open a shapefile, and the
-        // samples read their data by plain file path.
-        //
-        // Through Task.Run, not awaited inline. CreateWindow runs on the UI thread,
-        // whose synchronization context posts every continuation back to that same
-        // thread, so blocking on the copy there would deadlock it.
-        var copied = Task.Run(SampleData.EnsureCopiedAsync).GetAwaiter().GetResult();
+        // The menu comes up once the sample data is in place: a sample's constructor may
+        // open a shapefile, and the samples read their data by plain file path. On the
+        // first run that is a copy of tens of megabytes, done off the UI thread so the
+        // app stays responsive - on Android a UI thread blocked that long is an "app not
+        // responding" dialog. Until then the window shows an empty page.
+        var window = new Window(new ContentPage());
+        ShowMenuWhenDataIsReady(window);
+        return window;
+    }
+
+    // async void: a copy that fails should stop the app where it can be seen, not vanish
+    // with an unobserved task.
+    private static async void ShowMenuWhenDataIsReady(Window window)
+    {
+        var copied = await Task.Run(SampleData.EnsureCopiedAsync);
         if (copied > 0)
         {
             Console.WriteLine($"[HowDoI] copied {copied} sample data files into the app's data directory");
         }
 
+        window.Page = BuildNavigation();
+    }
+
+    private static NavigationPage BuildNavigation()
+    {
         var navigation = new NavigationPage(new MenuPage());
 
         // Released here as well as by SamplePage: not every sample is a SamplePage,
@@ -69,6 +82,6 @@ public partial class App
             }
         }
 
-        return new Window(navigation);
+        return navigation;
     }
 }

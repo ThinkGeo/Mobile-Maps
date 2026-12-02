@@ -192,6 +192,10 @@ public class ClusterMarkers : SamplePage
             OpenOn(_map, new RectangleShape(minX - pad, maxY + pad, maxX + pad, minY - pad));
         }
 
+        // Setting the centre and the scale in code raises no CurrentExtentChanged, so
+        // the clusters are rebuilt here for the new view rather than by the handler.
+        _recluster.Stop();
+        Recluster();
         _ = _map.RefreshAsync();
     }
 

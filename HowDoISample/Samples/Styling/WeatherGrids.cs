@@ -35,6 +35,7 @@ public class WeatherGrids : SamplePage, IDisposable
     private InMemoryGridSource _grid;
     private IReadOnlyList<ColorStop> _palette;
     private IDispatcherTimer _timer;
+    private bool _disposed;
     private float[][,] _frames;
     private string[] _frameTimes;
     private bool _playing;
@@ -135,13 +136,16 @@ public class WeatherGrids : SamplePage, IDisposable
                 await Task.Run(LoadForecast);
                 _frames[0] = ReadBand(0);
                 _grid = new InMemoryGridSource(_frames[0], Extent, Projection);
-                _palette ??= CreatePalette("Weather Rainbow");
+                _palette ??= CreatePalette();
                 _frameSlider.Maximum = _frames.Length - 1;
                 _frameSlider.IsEnabled = true;
             }
 
             _style.AddGridFill(_grid, new GridFillStyle { ColorStops = _palette });
             await _basemap.SetStyleAsync(_style);
+
+            // Left while the forecast was being read: the timer must not start again.
+            if (_disposed) return;
 
             ShowTime((int)_frameSlider.Value);
             _playing = true;
@@ -263,20 +267,20 @@ public class WeatherGrids : SamplePage, IDisposable
         return values;
     }
 
-    private static IReadOnlyList<ColorStop> CreatePalette(string name)
+    /// <summary>A rainbow over the percentage, from blue at clear to red at overcast.</summary>
+    private static IReadOnlyList<ColorStop> CreatePalette()
     {
+        var rainbow = new[]
+        {
+            new byte[] { 24, 64, 196 }, new byte[] { 0, 174, 239 }, new byte[] { 0, 186, 124 },
+            new byte[] { 246, 224, 52 }, new byte[] { 246, 143, 31 }, new byte[] { 214, 37, 35 },
+        };
+
         var table = new GeoColor[101];
         for (var v = 1; v <= 100; v++)
         {
             var ratio = v / 100d;
-            table[v] = name switch
-            {
-                "Gray" => Lerp(new[] { new byte[] { 200, 215, 230 }, new byte[] { 130, 145, 160 } }, ratio, (byte)(ratio * 210)),
-                "Warm" => Lerp(new[] { new byte[] { 255, 245, 180 }, new byte[] { 255, 200, 0 }, new byte[] { 240, 100, 0 }, new byte[] { 180, 0, 0 } }, ratio, (byte)(40 + (ratio * 195))),
-                "Cool" => Lerp(new[] { new byte[] { 190, 230, 255 }, new byte[] { 0, 190, 240 }, new byte[] { 0, 80, 200 }, new byte[] { 0, 10, 110 } }, ratio, (byte)(40 + (ratio * 195))),
-                "Viridis" => Lerp(new[] { new byte[] { 68, 1, 84 }, new byte[] { 59, 82, 139 }, new byte[] { 33, 145, 140 }, new byte[] { 94, 201, 98 }, new byte[] { 253, 231, 37 } }, ratio, (byte)(50 + (ratio * 185))),
-                _ => Lerp(new[] { new byte[] { 24, 64, 196 }, new byte[] { 0, 174, 239 }, new byte[] { 0, 186, 124 }, new byte[] { 246, 224, 52 }, new byte[] { 246, 143, 31 }, new byte[] { 214, 37, 35 } }, ratio, (byte)(48 + (ratio * 180))),
-            };
+            table[v] = Lerp(rainbow, ratio, (byte)(48 + (ratio * 180)));
         }
 
         // Ten stops over the percentage; the fill blends between them.
@@ -357,6 +361,7 @@ public class WeatherGrids : SamplePage, IDisposable
 
     public void Dispose()
     {
+        _disposed = true;
         _playing = false;
         _timer?.Stop();
         GC.SuppressFinalize(this);

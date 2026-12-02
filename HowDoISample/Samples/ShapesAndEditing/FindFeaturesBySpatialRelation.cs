@@ -84,7 +84,12 @@ public class FindFeaturesBySpatialRelation : SamplePage
         AddChoiceStrip(Relations, 0, index => { _relation = index; Run(_seed); });
         _status = AddStatusLabel();
 
-        map.SingleTap += (_, e) => Run(map.ToWorldCoordinate(e.X, e.Y));
+        // Where the tap meets the ground, which on a tilted map is not where a flat view
+        // of the same scale would put it.
+        map.SingleTap += (_, e) =>
+        {
+            if (map.TryToWorldCoordinate(e.X, e.Y, 0, out var world)) Run(world);   // else above the horizon
+        };
 
         map.CenterPoint = new PointShape(-10779200, 3912500);
         map.MapScale = 60000;
@@ -106,7 +111,7 @@ public class FindFeaturesBySpatialRelation : SamplePage
         var found = _relation == 0
             ? _zoningQuery.GetFeaturesContaining(point, ReturningColumnsType.NoColumns)
             : _zoningQuery.GetFeaturesWithinDistanceOf(
-                point, GeographyUnit.Meter, DistanceUnit.Meter, 500, ReturningColumnsType.NoColumns);
+                point, GeographyUnit.Meter, DistanceUnit.Meter, MercatorMeters(500, point), ReturningColumnsType.NoColumns);
         var verb = _relation == 0 ? "containing" : "within 500 m of";
         var matches = found.ToList();
         _zoning.Close();
@@ -121,9 +126,22 @@ public class FindFeaturesBySpatialRelation : SamplePage
         _query.Clear();
         _query.SetPoint("seed", new Feature(point), sizeInPixel: 16f, iconName: "pin");
 
-        _status.Text = matches.Count == 0
-            ? $"no zoning areas {verb} the point"
-            : $"{matches.Count} zoning areas {verb} the point";
+        _status.Text = matches.Count switch
+        {
+            0 => $"no zoning areas {verb} the point",
+            1 => $"1 zoning area {verb} the point",
+            _ => $"{matches.Count} zoning areas {verb} the point",
+        };
         _ = _map.RefreshAsync();
+    }
+
+    /// <summary>
+    /// A distance on the ground in the map's web-mercator meters, which stretch away from
+    /// the equator by 1 / cos(latitude): at Frisco 500 m on the ground is about 600 of them.
+    /// </summary>
+    private static double MercatorMeters(double groundMeters, PointShape point)
+    {
+        var latitude = Math.Atan(Math.Sinh(point.Y / 6378137.0));
+        return groundMeters / Math.Cos(latitude);
     }
 }

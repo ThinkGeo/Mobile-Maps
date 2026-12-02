@@ -14,7 +14,7 @@ and prints what the log says:
 | | |
 |---|---|
 | `opened` | the app reached the sample and said so |
-| `gl` | a GL context came up (2 for the samples that run two maps) |
+| `gl` | a GL context came up |
 | `crash` | SIGSEGV or an unhandled exception; on Android also a `FATAL` line, `Fatal signal`, `exited due to signal 11`, or the package reported as `has died` |
 | `missing` | Android only: the title did not match a catalog row - a typo in the call |
 

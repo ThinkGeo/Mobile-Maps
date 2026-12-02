@@ -34,8 +34,8 @@ GPU basemap, as they were above the earlier one.
 | Platforms | The GPU map runs on iOS, Android and Windows. |
 | Requires | .NET 10 with the MAUI workload. The samples set iOS 15, Android 5.0 (API 21) and Windows 10 version 1809 as their minimums. |
 
-The previous release, 15.0.1, draws its map with the earlier renderer, in which a map is a
-stack of overlays, and it has no `GpuBasemap`. The samples written for it are kept at the tag
+Up to 15.0.1, ThinkGeo drew the MAUI map with the earlier renderer, in which a map is a
+stack of overlays, with no `GpuBasemap`. The samples written for it are kept at the tag
 [`v15.0.1`](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/v15.0.1).
 
 ## What is here
@@ -104,7 +104,6 @@ how-do-I sample for native iOS is kept with the 15.0.1 samples:
 ## More
 
 - Documentation: [https://docs.thinkgeo.com](https://docs.thinkgeo.com). The mobile
-  [quick start](https://docs.thinkgeo.com/products/mobile-maps/quickstart/) there was written for
-  15.0, so its code builds a map from overlays; the code in this repository is the reference
-  for 15.1.
+  [quick start](https://docs.thinkgeo.com/products/mobile-maps/quickstart/) there walks through the
+  same project as [`quick-start-guide`](quick-start-guide/QuickStartGuide_Maui_VS).
 - Questions: [https://community.thinkgeo.com](https://community.thinkgeo.com)

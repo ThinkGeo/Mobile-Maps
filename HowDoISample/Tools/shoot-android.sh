@@ -9,7 +9,8 @@
 # The APK must have been built with -p:EmbedAssembliesIntoApk=true, or it installs
 # as an empty shell and exits on launch.
 set -u
-A=~/Library/Android/sdk/platform-tools/adb
+# adb from ANDROID_HOME, or the one on PATH.
+A="${ANDROID_HOME:+$ANDROID_HOME/platform-tools/}adb"
 PKG="${HOWDOI_PKG:-com.thinkgeo.androidhowdoi}"
 ACT="$PKG/$(${A} shell cmd package resolve-activity --brief "$PKG" | tail -1 | cut -d/ -f2 | tr -d "\r")"
 OUT="$(dirname "$0")"/../shots-android
