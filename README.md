@@ -5,7 +5,7 @@ Samples for ThinkGeo's map controls on mobile. `ThinkGeo.UI.Maui` puts a ThinkGe
 
 ## The map is drawn on the GPU, from 15.1
 
-From version **15.1.0-beta024**, `ThinkGeo.UI.Maui` draws its map on the GPU. The map is described
+From version **15.1.0**, `ThinkGeo.UI.Maui` draws its map on the GPU. The map is described
 by one `MapStyle` and handed to the map view as a `GpuBasemap`:
 
 ```csharp
@@ -30,11 +30,11 @@ GPU basemap, as they were above the earlier one.
 
 | | |
 |---|---|
-| Packages | `ThinkGeo.UI.Maui` and `ThinkGeo.Gpu`, on [nuget.org](https://www.nuget.org/packages/ThinkGeo.UI.Maui). 15.1 is a prerelease, so include prerelease versions when looking for it. Everything in this repository is built against **15.1.0-beta043**. |
+| Packages | `ThinkGeo.UI.Maui` and `ThinkGeo.Gpu`, on [nuget.org](https://www.nuget.org/packages/ThinkGeo.UI.Maui). Everything in this repository is built against **15.1.0**. |
 | Platforms | The GPU map runs on iOS, Android and Windows. |
 | Requires | .NET 10 with the MAUI workload. The samples set iOS 15, Android 5.0 (API 21) and Windows 10 version 1809 as their minimums. |
 
-The latest stable release, 15.0.1, draws its map with the earlier renderer, in which a map is a
+The previous release, 15.0.1, draws its map with the earlier renderer, in which a map is a
 stack of overlays, and it has no `GpuBasemap`. The samples written for it are kept at the tag
 [`v15.0.1`](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/v15.0.1).
 
