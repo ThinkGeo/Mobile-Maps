@@ -1,4 +1,9 @@
-# The how-do-I gallery
+# The How Do I Gallery
+
+[<img src="Badges/Apple_Store_Badge.png" width="180" height="60" alt="Download on the App Store">](https://apps.apple.com/us/app/thinkgeo-maps/id1559817900)
+[<img src="Badges/Android_APK_Badge.png" width="180" height="60" alt="Download the APK for Android">](https://cdn.thinkgeo.com/android-packages/ThinkGeo-Maui-HowDoI-15.1.2-android-arm64.apk)
+
+The gallery is on the App Store, and as an APK for Android phones (ARM64, Android 5.0 or later).
 
 One .NET MAUI app with a menu of 25 samples, each showing one thing a ThinkGeo map can do. Every
 sample draws its map on the GPU, through `GpuBasemap`, with `ThinkGeo.UI.Maui` and `ThinkGeo.Gpu`

@@ -43,9 +43,9 @@ stack of overlays, with no `GpuBasemap`. The samples written for it are kept at 
 | Folder | |
 |---|---|
 | [`quick-start-guide`](quick-start-guide/QuickStartGuide_Maui) | The place to start: the finished project of the [quick start guide](https://docs.thinkgeo.com/products/mobile-maps/quickstart/), a map and a shapefile on a page. |
-| [`HowDoISample`](HowDoISample) | The how-do-I gallery: 25 samples, one for each thing the map can do. |
+| [`HowDoISample`](HowDoISample) | The How Do I gallery: 25 samples, one for each thing the map can do. |
 
-## The how-do-I gallery
+## The How Do I Gallery
 
 `HowDoISample/HowDoISample.sln` is one MAUI app with a menu of 25 samples. Every one of them draws
 its map through `GpuBasemap`.
@@ -98,8 +98,8 @@ The samples carry a ThinkGeo Cloud key for evaluation. Sign up at
 
 `ThinkGeo.UI.iOS` and `ThinkGeo.UI.Android`, the map controls for apps that do not use MAUI, are
 maintained and released alongside `ThinkGeo.UI.Maui`. Their samples are not in this branch; the
-how-do-I sample for native iOS is kept with the 15.0.1 samples:
-[ThinkGeo.UI.iOS how-do-I sample](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/v15.0.1/Legacy/ThinkGeo.UI.iOS).
+How Do I sample for native iOS is kept with the 15.0.1 samples:
+[ThinkGeo.UI.iOS How Do I sample](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/v15.0.1/Legacy/ThinkGeo.UI.iOS).
 
 ## More
 
