@@ -72,4 +72,4 @@ The samples carry a ThinkGeo Cloud key for evaluation. Sign up at
 
 New to ThinkGeo on MAUI? The [quick start guide](https://docs.thinkgeo.com/products/mobile-maps/quickstart/)
 puts a first map on a page; its finished project is in
-[`quick-start-guide`](../quick-start-guide/QuickStartGuide_Maui_VS).
+[`quick-start-guide`](../quick-start-guide/QuickStartGuide_Maui).

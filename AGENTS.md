@@ -9,7 +9,7 @@ Repository root: `.`
 ## 2) Common Solutions
 
 - `HowDoISample/HowDoISample.sln`
-- `quick-start-guide/QuickStartGuide_Maui_VS/MauiSample.sln`
+- `quick-start-guide/QuickStartGuide_Maui/MauiSample.sln`
 
 ## 3) Main Areas
 
