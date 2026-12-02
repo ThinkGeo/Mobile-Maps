@@ -57,7 +57,7 @@ public class WeatherGrids : SamplePage, IDisposable
     {
         map.MapUnit = GeographyUnit.Meter;
 
-        _style = new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey)
+        _style = new MapStyle(ThinkGeoVectorStyles.Light, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey)
         {
             VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder),
         });
