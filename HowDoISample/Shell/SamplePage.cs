@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using ThinkGeo.Core;
 using ThinkGeo.UI.Maui;
 
@@ -329,10 +330,35 @@ public abstract class SamplePage : ContentPage
     /// <summary>
     /// Says who the data on screen belongs to. A sample that draws something beyond
     /// the OpenStreetMap-derived basemap - imagery, a government service - names it
-    /// here, because the credit has to match what is actually being shown.
+    /// here, because the credit has to match what is actually being shown. A credit
+    /// too long for a corner of the map is a link, <c>&lt;a href="..."&gt;text&lt;/a&gt;</c>,
+    /// to the page that has it in full.
     /// </summary>
     protected void SetAttribution(string text)
-        => _attribution.Text = string.IsNullOrWhiteSpace(text) ? DefaultAttribution : text;
+    {
+        text = string.IsNullOrWhiteSpace(text) ? DefaultAttribution : text;
+        var formatted = new FormattedString();
+        var last = 0;
+        foreach (Match match in AttributionLink.Matches(text))
+        {
+            formatted.Spans.Add(new Span { Text = text.Substring(last, match.Index - last) });
+            var url = match.Groups["url"].Value;
+            var link = new Span
+            {
+                Text = match.Groups["text"].Value,
+                TextColor = Color.FromArgb("#1A73E8"),
+                TextDecorations = TextDecorations.Underline,
+            };
+            link.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => _ = Launcher.Default.OpenAsync(url)) });
+            formatted.Spans.Add(link);
+            last = match.Index + match.Length;
+        }
+
+        formatted.Spans.Add(new Span { Text = text.Substring(last) });
+        _attribution.FormattedText = formatted;
+    }
+
+    private static readonly Regex AttributionLink = new("<a href=\"(?<url>[^\"]+)\">(?<text>[^<]*)</a>");
 
     /// <summary>
     /// Adds a control to the card over the bottom of the map. The card appears with

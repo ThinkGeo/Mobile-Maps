@@ -192,8 +192,17 @@ public class TerrainAndHillshade : SamplePage
         _entrance.Cancel();
     }
 
+    /// <summary>
+    /// The elevation is the AWS Terrain Tiles, built from a dozen national elevation sets
+    /// that each ask for credit; the link opens the full list.
+    /// </summary>
+    private const string ElevationAttribution = "Elevation: <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">AWS Terrain Tiles</a> \u00b7 ";
+
     /// <summary>The photograph is ThinkGeo's; the roads over it are OpenStreetMap's.</summary>
-    private const string ImageryAttribution = "Imagery \u00a9 ThinkGeo \u00b7 " + DefaultAttribution;
+    private const string ImageryAttribution = ElevationAttribution + "Imagery \u00a9 ThinkGeo \u00b7 " + DefaultAttribution;
+
+    /// <summary>The drawn map is OpenStreetMap's, over the same terrain.</summary>
+    private const string VectorAttribution = ElevationAttribution + DefaultAttribution;
 
     /// <summary>
     /// Imagery over terrain, and no hillshade: a photograph already carries the
@@ -238,7 +247,7 @@ public class TerrainAndHillshade : SamplePage
             try
             {
                 await _basemap.SetStyleAsync(e.Value ? VectorStyle() : ImageryStyle());
-                SetAttribution(e.Value ? DefaultAttribution : ImageryAttribution);
+                SetAttribution(e.Value ? VectorAttribution : ImageryAttribution);
             }
             catch (Exception)
             {
