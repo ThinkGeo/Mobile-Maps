@@ -57,7 +57,7 @@ its map through `GpuBasemap`.
 
 | Buildings in 3D | Terrain and Hillshade | Weather Grids | Heatmap |
 |---|---|---|---|
-| <img src="HowDoISample/Screenshots/Buildings-in-3D.gif" width="180" alt="Buildings in 3D"> | <img src="HowDoISample/Screenshots/Terrain-and-Hillshade.gif" width="180" alt="Terrain and Hillshade"> | <img src="HowDoISample/Screenshots/Weather-Grids.gif" width="180" alt="Weather Grids"> | <img src="HowDoISample/Screenshots/Heatmap.gif" width="180" alt="Heatmap"> |
+| <img src="HowDoISample/Screenshots/Buildings-in-3D.webp" width="180" alt="Buildings in 3D"> | <img src="HowDoISample/Screenshots/Terrain-and-Hillshade.webp" width="180" alt="Terrain and Hillshade"> | <img src="HowDoISample/Screenshots/Weather-Grids.webp" width="180" alt="Weather Grids"> | <img src="HowDoISample/Screenshots/Heatmap.webp" width="180" alt="Heatmap"> |
 
 More screenshots, and a link to each sample's source, are in the gallery's
 [README](HowDoISample/README.md).
