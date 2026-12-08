@@ -21,3 +21,9 @@ Repository root: `.`
 - Build the impacted solution.
 - Run on the intended target platform(s).
 - Verify map rendering and gesture behavior on affected pages.
+
+## 5) Release Tags
+
+- A release tag is the plain version number, without `v`: `15.1.0`, not `v15.1.0`. It matches the ThinkGeo package version and the thinkgeosdk tags.
+- It is an annotated tag (`Finish 15.1.0`) on master's `Finish 15.1.0` merge, as git-flow's release finish makes it.
+- Older tags with `v` are not renamed.
