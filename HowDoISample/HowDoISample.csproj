@@ -33,7 +33,7 @@
     <ApplicationId Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">com.thinkgeo.androidhowdoi</ApplicationId>
     <ApplicationIdGuid>0d4f4f3e-7b64-4a0e-9d07-2d6c4b8a1f21</ApplicationIdGuid>
     <!-- Tracks the ThinkGeo version the gallery is built against. -->
-    <ApplicationDisplayVersion>15.1.0</ApplicationDisplayVersion>
+    <ApplicationDisplayVersion>15.1.1</ApplicationDisplayVersion>
     <ApplicationVersion>3</ApplicationVersion>
 
     <!-- A floor, not a target: it decides how old a device may be and nothing else.
@@ -108,12 +108,12 @@
   <!-- The ThinkGeo packages, from nuget.org:
 
          dotnet build HowDoISample.csproj
-         dotnet build HowDoISample.csproj -p:ThinkGeoPackageVersion=15.1.0
+         dotnet build HowDoISample.csproj -p:ThinkGeoPackageVersion=15.1.1
 
        ThinkGeoUseSource=true builds against a checkout of the SDK sources beside
        this repository instead of the packages. -->
   <PropertyGroup>
-    <ThinkGeoPackageVersion Condition="'$(ThinkGeoPackageVersion)' == ''">15.1.0</ThinkGeoPackageVersion>
+    <ThinkGeoPackageVersion Condition="'$(ThinkGeoPackageVersion)' == ''">15.1.1</ThinkGeoPackageVersion>
   </PropertyGroup>
 
   <ItemGroup>
