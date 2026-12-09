@@ -37,11 +37,6 @@ public class EditFeatures : SamplePage
         _map = map;
         map.MapUnit = GeographyUnit.Meter;
 
-        // The drawing and editing overlays are drawn flat over the map, so on a tilted
-        // map their shapes and handles would not sit on the ground they describe.
-        // Turning is fine; leaning is not.
-        map.IsTiltEnabled = false;
-
         map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Light,
             new ThinkGeoVectorTileSource(SampleShared.CloudApiKey)
             { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
