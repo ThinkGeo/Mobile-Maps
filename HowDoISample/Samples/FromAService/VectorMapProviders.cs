@@ -33,20 +33,18 @@ public class VectorMapProviders : SamplePage
     }
     """;
 
-    private const string OpenStreetMapCredit = "\u00a9 OpenStreetMap contributors";
-    private const string OpenFreeMapCredit = "\u00a9 OpenFreeMap \u00b7 \u00a9 OpenMapTiles \u00b7 \u00a9 OpenStreetMap contributors";
-
-    private static readonly (string Name, string StyleUri, string Shows, string Credit)[] Providers =
+    // The tile services credit themselves through their TileJSON, and the map shows it.
+    // A WFS and an OGC API are drawn through a FeatureSource, which has no credit to
+    // give, so the line under the map names them.
+    private static readonly (string Name, string StyleUri, string Shows)[] Providers =
     {
-        ("ThinkGeo Light", null, "ThinkGeo streets, light", OpenStreetMapCredit),
-        ("ThinkGeo Dark", null, "ThinkGeo streets, dark", OpenStreetMapCredit),
-        ("OFM Liberty", "https://tiles.openfreemap.org/styles/liberty", "OpenFreeMap Liberty", OpenFreeMapCredit),
-        ("OFM Positron", "https://tiles.openfreemap.org/styles/positron", "OpenFreeMap Positron, a pale backdrop", OpenFreeMapCredit),
-        ("OFM Dark", "https://tiles.openfreemap.org/styles/dark", "OpenFreeMap, dark", OpenFreeMapCredit),
-        ("WFS parcels", null, "Amsterdam parcels, Kadaster WFS",
-            "Parcels \u00a9 Kadaster \u00b7 " + OpenStreetMapCredit),
-        ("OGC API places", null, "Places in Spain, IGN OGC API",
-            "Places \u00a9 IGN Espa\u00f1a \u00b7 " + OpenStreetMapCredit),
+        ("ThinkGeo Light", null, "ThinkGeo streets, light"),
+        ("ThinkGeo Dark", null, "ThinkGeo streets, dark"),
+        ("OFM Liberty", "https://tiles.openfreemap.org/styles/liberty", "OpenFreeMap Liberty"),
+        ("OFM Positron", "https://tiles.openfreemap.org/styles/positron", "OpenFreeMap Positron, a pale backdrop"),
+        ("OFM Dark", "https://tiles.openfreemap.org/styles/dark", "OpenFreeMap, dark"),
+        ("WFS parcels", null, "Amsterdam parcels, Kadaster WFS. Parcels \u00a9 Kadaster"),
+        ("OGC API places", null, "Places in Spain, IGN OGC API. Places \u00a9 IGN Espa\u00f1a"),
     };
 
     private const int WfsIndex = 5;
@@ -116,10 +114,6 @@ public class VectorMapProviders : SamplePage
 
             // What is on the screen.
             _status.Text = provider.Shows;
-
-            // Each provider carries its own terms, and all of them ask to be named
-            // on the map.
-            SetAttribution(provider.Credit);
         }
         catch (Exception exception)
         {

@@ -21,7 +21,6 @@ public abstract class SamplePage : ContentPage
     private readonly VerticalStackLayout _panelContent;
     private readonly ScrollView _panelScroller;
     private readonly Border _panel;
-    private readonly Label _attribution;
     private readonly Border _backChip;
 
     /// <summary>True while the page is a phone turned on its side.</summary>
@@ -88,29 +87,13 @@ public abstract class SamplePage : ContentPage
 
         _panelScroller.Content = _panelContent;
 
-        // Credit for the data, over the map and never hidden behind anything. Every
-        // basemap the gallery draws is built from OpenStreetMap, and both the ODbL the
-        // data is licensed under and the tile servers' own terms ask for the credit to
-        // be shown on the map. A sample drawing something else as well says so with
-        // SetAttribution.
-        _attribution = new Label
-        {
-            Text = DefaultAttribution,
-            FontSize = 10,
-            Padding = new Thickness(6, 2),
-            HorizontalOptions = LayoutOptions.End,
-            Margin = new Thickness(0, 0, 14, 4),
-            TextColor = Color.FromArgb("#3C4043"),
-            BackgroundColor = Color.FromRgba(255, 255, 255, 190),
-        };
-
-        // One group at the bottom so the credit always sits just over the card, and
-        // sits on the same line when a sample has no card at all.
+        // The card stops short of the bottom of the map, where the map shows the
+        // credits of the data it draws.
         var bottom = new VerticalStackLayout
         {
             VerticalOptions = LayoutOptions.End,
             Margin = new Thickness(0, 0, 0, PanelBottomMargin),
-            Children = { _attribution, _panel },
+            Children = { _panel },
         };
 
         // No navigation bar: a sample is a map, and the bar took a band off the top
@@ -294,8 +277,8 @@ public abstract class SamplePage : ContentPage
     /// keep a column beside the app.
     /// </para>
     /// <para>
-    /// Only the map is moved. The control card and the credit are its siblings in the
-    /// page's Grid, so they stay inside the safe area.
+    /// Only the map is moved. The control card is its sibling in the page's Grid, so it
+    /// stays inside the safe area.
     /// </para>
     /// </summary>
     public static void FillSafeArea(View map)
@@ -311,35 +294,32 @@ public abstract class SamplePage : ContentPage
     }
 
     /// <summary>
-    /// How far the control card sits above the bottom of the page's content. Zero on
-    /// iOS, where the content already ends one home indicator short of the screen.
+    /// How far the control card sits above the bottom of the page's content: over the
+    /// line of credits the map shows in its bottom right corner. Zero on iOS, where the
+    /// content already ends one home indicator short of the screen and the map, which
+    /// runs on under the indicator, shows its credits there.
     /// </summary>
     private const double PanelBottomMargin =
 #if IOS
         0;
 #else
-        12;
+        30;
 #endif
-
-    /// <summary>What every map here is ultimately drawn from.</summary>
-    protected const string DefaultAttribution = "\u00a9 OpenStreetMap contributors";
 
     /// <summary>The map this page draws into.</summary>
     protected MapView Map { get; }
 
     /// <summary>
-    /// Says who the data on screen belongs to. A sample that draws something beyond
-    /// the OpenStreetMap-derived basemap - imagery, a government service - names it
-    /// here, because the credit has to match what is actually being shown. A credit
-    /// too long for a corner of the map is a link, <c>&lt;a href="..."&gt;text&lt;/a&gt;</c>,
+    /// Adds a credit to the card, for data the map cannot name itself: the map credits
+    /// the sources of its basemap, and a few kinds of data have nowhere to say whose they
+    /// are. A credit too long for one line is a link, <c>&lt;a href="..."&gt;text&lt;/a&gt;</c>,
     /// to the page that has it in full.
     /// </summary>
-    protected void SetAttribution(string text)
+    protected Label AddCredit(string text)
     {
-        text = string.IsNullOrWhiteSpace(text) ? DefaultAttribution : text;
         var formatted = new FormattedString();
         var last = 0;
-        foreach (Match match in AttributionLink.Matches(text))
+        foreach (Match match in CreditLink.Matches(text))
         {
             formatted.Spans.Add(new Span { Text = text.Substring(last, match.Index - last) });
             var url = match.Groups["url"].Value;
@@ -355,10 +335,15 @@ public abstract class SamplePage : ContentPage
         }
 
         formatted.Spans.Add(new Span { Text = text.Substring(last) });
-        _attribution.FormattedText = formatted;
+        var label = AddToPanel(new Label { FontSize = 11, TextColor = Colors.DimGray });
+        label.FormattedText = formatted;
+
+        // AddToPanel hides a label without Text, and this one has FormattedText instead.
+        label.IsVisible = true;
+        return label;
     }
 
-    private static readonly Regex AttributionLink = new("<a href=\"(?<url>[^\"]+)\">(?<text>[^<]*)</a>");
+    private static readonly Regex CreditLink = new("<a href=\"(?<url>[^\"]+)\">(?<text>[^<]*)</a>");
 
     /// <summary>
     /// Adds a control to the card over the bottom of the map. The card appears with

@@ -108,7 +108,7 @@ public class RenderPointsLinesAndPolygons : SamplePage
         map.Basemap = new GpuBasemap(new MapStyle(StyleJson, tiles));
 
         // Only the city's own shapefiles are on this map, none of OpenStreetMap's data.
-        SetAttribution("Sample data: Frisco, Texas");
+        AddCredit("Sample data: Frisco, Texas");
         map.CenterPoint = new PointShape(-10777290, 3908740);
         map.MapScale = 9000;
         _ = map.RefreshAsync();

@@ -63,7 +63,6 @@ public class TerrainAndHillshade : SamplePage
 
         _basemap = new GpuBasemap(ImageryStyle());
         map.Basemap = _basemap;
-        SetAttribution(ImageryAttribution);
 
         // Three places on the mountain itself, close enough together that one view holds
         // all of them. A marker whose ground is hidden by terrain fades to a fifth of
@@ -76,6 +75,7 @@ public class TerrainAndHillshade : SamplePage
         map.Overlays.Add(markers);
 
         AddToPanel(BuildShadedReliefToggle());
+        AddCredit(ElevationCredit);
 
         map.CenterPoint = StartCenter;
         map.MapScale = StartScale;
@@ -194,15 +194,10 @@ public class TerrainAndHillshade : SamplePage
 
     /// <summary>
     /// The elevation is the AWS Terrain Tiles, built from a dozen national elevation sets
-    /// that each ask for credit; the link opens the full list.
+    /// that each ask for credit; the link opens the full list. The map credits the
+    /// imagery and the streets itself, but an elevation source has no credit to give it.
     /// </summary>
-    private const string ElevationAttribution = "Elevation: <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">AWS Terrain Tiles</a> \u00b7 ";
-
-    /// <summary>The photograph is ThinkGeo's; the roads over it are OpenStreetMap's.</summary>
-    private const string ImageryAttribution = ElevationAttribution + "Imagery \u00a9 ThinkGeo \u00b7 " + DefaultAttribution;
-
-    /// <summary>The drawn map is OpenStreetMap's, over the same terrain.</summary>
-    private const string VectorAttribution = ElevationAttribution + DefaultAttribution;
+    private const string ElevationCredit = "Elevation: <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">AWS Terrain Tiles</a>";
 
     /// <summary>
     /// Imagery over terrain, and no hillshade: a photograph already carries the
@@ -247,7 +242,6 @@ public class TerrainAndHillshade : SamplePage
             try
             {
                 await _basemap.SetStyleAsync(e.Value ? VectorStyle() : ImageryStyle());
-                SetAttribution(e.Value ? VectorAttribution : ImageryAttribution);
             }
             catch (Exception)
             {

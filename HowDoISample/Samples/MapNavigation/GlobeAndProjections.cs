@@ -75,7 +75,6 @@ public class GlobeAndProjections : SamplePage
 
         map.Basemap = new GpuBasemap(BuildStyle()) { DisplayProjection = DisplayProjection.Globe };
 
-        SetAttribution("Imagery \u00a9 ThinkGeo");
         FrameWorld(_choice);
         _ = map.RefreshAsync();
     }
@@ -121,10 +120,6 @@ public class GlobeAndProjections : SamplePage
 
         // SetStyleAsync redraws the map itself, so no RefreshAsync follows it.
         await _map.Basemap.SetStyleAsync(BuildStyle());
-
-        SetAttribution(_raster
-            ? "Imagery \u00a9 ThinkGeo"
-            : DefaultAttribution);
     }
 
     private async Task MorphAsync(string definition)

@@ -97,7 +97,7 @@ public class BuildingsIn3D : ContentPage
         // No navigation bar, as on every sample: see SamplePage.
         NavigationPage.SetHasNavigationBar(this, false);
 
-        Content = new Grid { Children = { _map, BuildAttribution(), BuildThemeToggle(), BuildLocateButton(), BuildLocateStatus(), SamplePage.BuildBackChip(this) } };
+        Content = new Grid { Children = { _map, BuildThemeToggle(), BuildLocateButton(), BuildLocateStatus(), SamplePage.BuildBackChip(this) } };
 
         // See SamplePage.FillSafeArea and SamplePage.KeepLayersToEdges: again whenever
         // the page changes shape, since the strips move when the phone turns.
@@ -188,7 +188,7 @@ public class BuildingsIn3D : ContentPage
             StrokeShape = new RoundRectangle { CornerRadius = 24 },
             HorizontalOptions = LayoutOptions.End,
             VerticalOptions = LayoutOptions.End,
-            Margin = new Thickness(0, 0, 16, 12),
+            Margin = new Thickness(0, 0, 16, BottomMargin),
         };
 
         button.SetAppThemeColor(VisualElement.BackgroundColorProperty,
@@ -215,7 +215,7 @@ public class BuildingsIn3D : ContentPage
             Padding = new Thickness(12, 6),
             HorizontalOptions = LayoutOptions.Center,
             VerticalOptions = LayoutOptions.End,
-            Margin = new Thickness(0, 0, 0, 68),
+            Margin = new Thickness(0, 0, 0, BottomMargin + 56),
         };
 
         _locateStatus.SetAppThemeColor(VisualElement.BackgroundColorProperty,
@@ -382,30 +382,10 @@ public class BuildingsIn3D : ContentPage
     }
 
     /// <summary>
-    /// Credit for the data, over the map and never hidden. Both published styles draw
-    /// OpenStreetMap, the building heights included, and the ODbL it is licensed under
-    /// asks for the credit to be on the map. This page is not a SamplePage, so it
-    /// carries its own rather than inheriting one.
+    /// How far the controls along the bottom stand off it: over the line of credits the
+    /// map shows in its bottom right corner.
     /// </summary>
-    private View BuildAttribution()
-    {
-        var credit = new Label
-        {
-            Text = "\u00a9 OpenStreetMap contributors",
-            FontSize = 10,
-            Padding = new Thickness(6, 2),
-            HorizontalOptions = LayoutOptions.End,
-            VerticalOptions = LayoutOptions.End,
-            Margin = new Thickness(0, 0, 16, 68),
-        };
-
-        credit.SetAppThemeColor(VisualElement.BackgroundColorProperty,
-            Color.FromRgba(255, 255, 255, 190), Color.FromRgba(32, 33, 36, 190));
-        credit.SetAppThemeColor(Label.TextColorProperty,
-            Color.FromArgb("#3C4043"), Color.FromArgb("#E6E6E6"));
-
-        return credit;
-    }
+    private const double BottomMargin = 30;
 
     /// <summary>A small card over the map, out of the way of the gestures.</summary>
     private View BuildThemeToggle()
@@ -435,7 +415,7 @@ public class BuildingsIn3D : ContentPage
             Padding = new Thickness(12, 6),
             HorizontalOptions = LayoutOptions.Start,
             VerticalOptions = LayoutOptions.End,
-            Margin = new Thickness(16, 0, 0, 12),
+            Margin = new Thickness(16, 0, 0, BottomMargin),
             Children =
             {
                 new Label { Text = "Dark theme", FontSize = 13, VerticalOptions = LayoutOptions.Center },

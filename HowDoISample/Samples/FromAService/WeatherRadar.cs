@@ -51,7 +51,6 @@ public class WeatherRadar : SamplePage, IDisposable
         _map = map;
         map.MapUnit = GeographyUnit.Meter;
         _status = AddToPanel(new Label { FontSize = 12, TextColor = PanelInk, MaxLines = 2 });
-        SetAttribution("Radar \u00a9 Iowa State Mesonet \u00b7 " + DefaultAttribution);
 
         try
         {
@@ -77,7 +76,11 @@ public class WeatherRadar : SamplePage, IDisposable
 
                 // Transparent where there is no echo already, so there is no colour to
                 // knock out: the WMS answers in RGBA.
-                _frames[i] = new GeoImageRasterTileSource(png, ImageExtent, new Projection(4326));
+                _frames[i] = new GeoImageRasterTileSource(png, ImageExtent, new Projection(4326))
+                {
+                    // An image has no credit of its own to give; the map shows this one.
+                    Attribution = "Radar \u00a9 Iowa State Mesonet",
+                };
                 _style.AddRaster(_frames[i], new RasterPaint(0.75f), FrameId(i));
                 _style.SetLayerVisibility(FrameId(i), i == FrameCount - 1);
             }

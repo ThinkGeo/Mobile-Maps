@@ -22,16 +22,12 @@ public class RasterMapProviders : SamplePage
     /// Four raster services. The aerial imagery is the one that has to arrive as
     /// pixels: a photograph has no geometry to send.
     /// </summary>
-    private static readonly (string Name, string Shows, string Credit)[] Providers =
+    private static readonly (string Name, string Shows)[] Providers =
     {
-        ("ThinkGeo Aerial", "Aerial imagery of Frisco, Texas",
-            "Imagery \u00a9 ThinkGeo"),
-        ("OpenStreetMap", "OpenStreetMap's standard tiles",
-            "\u00a9 OpenStreetMap contributors"),
-        ("WMS NASA", "NASA VIIRS true colour, two days ago",
-            "VIIRS imagery courtesy NASA EOSDIS GIBS \u00b7 \u00a9 OpenStreetMap contributors"),
-        ("WMTS Swisstopo", "Swiss national map, Switzerland only",
-            "\u00a9 swisstopo"),
+        ("ThinkGeo Aerial", "Aerial imagery of Frisco, Texas"),
+        ("OpenStreetMap", "OpenStreetMap's standard tiles"),
+        ("WMS NASA", "NASA VIIRS true colour, two days ago"),
+        ("WMTS Swisstopo", "Swiss national map, Switzerland only"),
     };
 
     private const int NasaIndex = 2;
@@ -96,6 +92,8 @@ public class RasterMapProviders : SamplePage
         // imagery.SendingHttpRequest += (_, e) => e.HttpRequestMessage.Headers.Authorization =
         //     new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", "your-token");
 
+        // A WMS names no credit itself; the map shows this one.
+        imagery.Attribution = "Imagery: NASA GIBS";
         return imagery;
     }
 
@@ -115,6 +113,9 @@ public class RasterMapProviders : SamplePage
             // and this server's is 1.8 MB, which a mobile network can take longer than
             // the default timeout to deliver.
             TimeoutInSeconds = 60,
+
+            // A WMTS names no credit itself; the map shows this one.
+            Attribution = "\u00a9 swisstopo",
         };
 
     private async Task ShowAsync(int index)
@@ -160,9 +161,6 @@ public class RasterMapProviders : SamplePage
 
             // What is on the screen.
             _status.Text = Providers[index].Shows;
-
-            // The credit follows the cell: each of these four is somebody else's map.
-            SetAttribution(Providers[index].Credit);
         }
         catch (Exception exception)
         {

@@ -110,14 +110,22 @@ public class OfflineTiles : SamplePage, IDisposable
             // instead of asking for levels the file does not have.
             case 2:
             {
-                var tiles = new MbTilesRasterTileSource(Data("Mbtiles", "test.mbtiles"));
+                var tiles = new MbTilesRasterTileSource(Data("Mbtiles", "test.mbtiles"))
+                {
+                    // The credit the archive's own metadata asks for; the map shows it.
+                    Attribution = "\u00a9 OpenMapTiles Satellite",
+                };
                 await tiles.OpenAsync();
                 return (new MapStyle().AddRaster(tiles), MaxExtents.SphericalMercator, tiles);
             }
 
             default:
             {
-                var tiles = new PmTilesRasterTileSource(Data("Pmtiles", "stamen_toner.pmtiles"));
+                var tiles = new PmTilesRasterTileSource(Data("Pmtiles", "stamen_toner.pmtiles"))
+                {
+                    // Stamen's Toner tiles, drawn from OpenStreetMap; the map shows this credit.
+                    Attribution = "Map tiles by Stamen Design \u00b7 \u00a9 OpenStreetMap contributors",
+                };
                 await tiles.OpenAsync();
                 return (new MapStyle().AddRaster(tiles), MaxExtents.SphericalMercator, tiles);
             }
