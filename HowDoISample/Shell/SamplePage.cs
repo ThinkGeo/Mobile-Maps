@@ -281,7 +281,7 @@ public abstract class SamplePage : ContentPage
     /// stays inside the safe area.
     /// </para>
     /// </summary>
-    public static void FillSafeArea(View map)
+    public static void FillSafeArea(MapView map)
     {
 #if IOS
         var insets = UIKit.UIApplication.SharedApplication.ConnectedScenes
@@ -290,21 +290,20 @@ public abstract class SamplePage : ContentPage
             .FirstOrDefault()?.SafeAreaInsets ?? default;
 
         map.Margin = new Thickness(-insets.Left, -insets.Top, -insets.Right, -insets.Bottom);
+
+        // The map draws its credits in its bottom right corner, which is now the display's
+        // rounded corner; they are brought back inside the safe area.
+        map.AttributionMargin = new Thickness(0, 0, insets.Right, insets.Bottom);
 #endif
     }
 
     /// <summary>
     /// How far the control card sits above the bottom of the page's content: over the
-    /// line of credits the map shows in its bottom right corner. Zero on iOS, where the
-    /// content already ends one home indicator short of the screen and the map, which
-    /// runs on under the indicator, shows its credits there.
+    /// line of credits the map shows in its bottom right corner. On iOS the credits are
+    /// held above the home indicator (see <see cref="FillSafeArea"/>), so the card stands
+    /// over them there too.
     /// </summary>
-    private const double PanelBottomMargin =
-#if IOS
-        0;
-#else
-        30;
-#endif
+    private const double PanelBottomMargin = 30;
 
     /// <summary>The map this page draws into.</summary>
     protected MapView Map { get; }

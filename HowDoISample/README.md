@@ -7,7 +7,7 @@ The gallery is on the App Store, and as an APK for Android phones (ARM64, Androi
 
 One .NET MAUI app with a menu of 25 samples, each showing one thing a ThinkGeo map can do. Every
 sample draws its map on the GPU, through `GpuBasemap`, with `ThinkGeo.UI.Maui` and `ThinkGeo.Gpu`
-**15.1.1**. It runs on iOS, Android and Windows.
+**15.2.0-beta008**. It runs on iOS, Android and Windows.
 
 | Buildings in 3D | Terrain and Hillshade | Weather Grids | Heatmap |
 |---|---|---|---|

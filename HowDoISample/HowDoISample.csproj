@@ -113,7 +113,7 @@
        ThinkGeoUseSource=true builds against a checkout of the SDK sources beside
        this repository instead of the packages. -->
   <PropertyGroup>
-    <ThinkGeoPackageVersion Condition="'$(ThinkGeoPackageVersion)' == ''">15.1.1</ThinkGeoPackageVersion>
+    <ThinkGeoPackageVersion Condition="'$(ThinkGeoPackageVersion)' == ''">15.2.0-beta008</ThinkGeoPackageVersion>
   </PropertyGroup>
 
   <ItemGroup>
