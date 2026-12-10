@@ -56,10 +56,14 @@ public class TerrainAndHillshade : SamplePage
         map.MapUnit = GeographyUnit.Meter;
 
         // The AWS open terrarium tiles (no key), as a code-built RasterDemSource. Both
-        // styles read the same one: the ground does not change when the look does.
+        // styles read the same one: the ground does not change when the look does. Its
+        // credit goes into the style, and the map shows it with the others.
         _dem = new RasterDemSource(
             "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
-            DemEncoding.Terrarium);
+            DemEncoding.Terrarium)
+        {
+            Attribution = ElevationCredit,
+        };
 
         _basemap = new GpuBasemap(ImageryStyle());
         map.Basemap = _basemap;
@@ -75,7 +79,6 @@ public class TerrainAndHillshade : SamplePage
         map.Overlays.Add(markers);
 
         AddToPanel(BuildShadedReliefToggle());
-        AddCredit(ElevationCredit);
 
         map.CenterPoint = StartCenter;
         map.MapScale = StartScale;
@@ -194,8 +197,7 @@ public class TerrainAndHillshade : SamplePage
 
     /// <summary>
     /// The elevation is the AWS Terrain Tiles, built from a dozen national elevation sets
-    /// that each ask for credit; the link opens the full list. The map credits the
-    /// imagery and the streets itself, but an elevation source has no credit to give it.
+    /// that each ask for credit; the link names the full list.
     /// </summary>
     private const string ElevationCredit = "Elevation: <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">AWS Terrain Tiles</a>";
 
