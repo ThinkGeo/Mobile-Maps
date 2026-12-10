@@ -4,19 +4,19 @@
 
 `/samples`: A collection of samples for ThinkGeo version 10 for Android and iOS editions.  These are no longer supported but may contain valuable insight into various features of those products.
 
-# [Analyzing Visualization Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/Android/AnalyzingVisualizationSample)
+# [Analyzing Visualization Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/Android/AnalyzingVisualizationSample)
 
 This samples shows you how to explore the different styles available to help you analyze and visualize your data.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/Android/AnalyzingVisualizationSample/ScreenShot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/Android/AnalyzingVisualizationSample/ScreenShot.png)
 
-# [Building 3D Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/Android/Building3DSample)
+# [Building 3D Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/Android/Building3DSample)
 
 This project shows to create a simulated 3D buildings with Android map control and shapefile.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/Android/Building3DSample/Screenshot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/Android/Building3DSample/Screenshot.png)
 
-# [ThinkGeo Cloud Maps Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/Android/CloudMapsSample)
+# [ThinkGeo Cloud Maps Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/Android/CloudMapsSample)
 
 This sample demonstrates how you can display ThinkGeo Cloud Maps in your Map Suite GIS applications. It will show you how to use the XYZFileBitmapTileCache to improve the performance of map rendering. ThinkGeoCloudMapsOverlay uses the ThinkGeo Cloud XYZ Tile Server as raster map tile server. It supports 5 different map styles:
 - Light
@@ -27,9 +27,9 @@ This sample demonstrates how you can display ThinkGeo Cloud Maps in your Map Sui
 
 ThinkGeo Cloud Maps support would work in all of the Map Suite controls such as Wpf, WinForms, Web, MVC, WebApi and iOS.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/Android/CloudMapsSample/Screenshot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/Android/CloudMapsSample/Screenshot.gif)
 
-# [ThinkGeo Cloud Vector Maps Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/Android/CloudVectorMaps)
+# [ThinkGeo Cloud Vector Maps Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/Android/CloudVectorMaps)
 
 This sample demonstrates how you can draw the map with Vector Tiles requested from ThinkGeo Cloud Services in your Map Suite GIS applications, with any style you want from [StyleJSON (Mapping Definition Grammar)](https://wiki.thinkgeo.com/wiki/thinkgeo_stylejson). It will show you how to use the XyzFileBitmapTileCache and XyzFileVectorTileCache to improve the performance of map rendering. It supports have 3 built-in default map styles and more awasome styles from StyleJSON file you passed in, by 'Custom':
 - Light
@@ -39,39 +39,39 @@ This sample demonstrates how you can draw the map with Vector Tiles requested fr
 
 ThinkGeo Cloud Vector Maps support would work in all of the Map Suite controls such as Wpf, Web, MVC, WebApi, Android and iOS.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/Android/CloudVectorMaps/Screenshot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/Android/CloudVectorMaps/Screenshot.gif)
 
-# [Draw Edit Features Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/Android/DrawAndEditFeatures)
+# [Draw Edit Features Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/Android/DrawAndEditFeatures)
 
 This samples shows you how to implement drawing and editing shapes into your web application.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/Android/DrawAndEditFeatures/ScreenShot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/Android/DrawAndEditFeatures/ScreenShot.png)
 
-# [Earthquake Statistics Sample Template for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/Android/EarthquakesStatistics)
+# [Earthquake Statistics Sample Template for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/Android/EarthquakesStatistics)
 
 The Earthquake Statistics sample template is a statistical report system for earthquakes that have occurred in the past few years across the United States. It can help you generate infographics and analyze the severely afflicted areas, or used as supporting evidence when recommending measures to minimize the damage in future quakes.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/Android/EarthquakesStatistics/ScreenShot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/Android/EarthquakesStatistics/ScreenShot.png)
 
-# [Geometric Functions Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/Android/GeometricFunctions)
+# [Geometric Functions Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/Android/GeometricFunctions)
 
 This samples shows you how to explore all the different Geometric Functions API's.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/Android/GeometricFunctions/ScreenShot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/Android/GeometricFunctions/ScreenShot.png)
 
-# [Getting Started Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/Android/GettingStartedSample)
+# [Getting Started Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/Android/GettingStartedSample)
 
 This samples shows you how to get started building your first application with the Map Suite Android Edition.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/Android/GettingStartedSample/ScreenShot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/Android/GettingStartedSample/ScreenShot.png)
 
-# [Labeling Style Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/Android/LabelingStyleSample)
+# [Labeling Style Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/Android/LabelingStyleSample)
 
 This samples shows you how to examine different labeling techniques to make your maps informative.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/Android/LabelingStyleSample/ScreenShot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/Android/LabelingStyleSample/ScreenShot.png)
 
-# [ThinkGeo MBTiles Maps Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/Android/MBTilesMapsSample)
+# [ThinkGeo MBTiles Maps Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/Android/MBTilesMapsSample)
 
 This sample demonstrates how you can draw the map with Vector Tiles saved in *.MBTiles in your Map Suite GIS applications, with any style you want from [StyleJSON (Mapping Definition Grammar)](https://wiki.thinkgeo.com/wiki/thinkgeo_stylejson). It will show you how to use the XyzFileBitmapTileCache to improve the performance of map rendering.
 
@@ -81,35 +81,35 @@ If you want the *.mbtile file of any area in the world, or you have any requirem
 
 *.MBTile format can be supported in all of the Map Suite controls such as Wpf, Web, MVC, WebApi, Android and iOS.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/Android/MBTilesMapsSample/Screenshot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/Android/MBTilesMapsSample/Screenshot.gif)
 
-# [RoutingSample For Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/Android/RoutingSample)
+# [RoutingSample For Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/Android/RoutingSample)
 
 [Sample Data Download](http://wiki.thinkgeo.com/wiki/_media/routing/routing_howdoi_samples_data.zip)
 
 The Map Suite Routing “How Do I?” solution offers a series of useful how-to examples for using the Map Suite Routing extension. The bundled solution comes with a small set of routable street data from Dallas, TX and demonstrates simple routing, avoiding specific areas, getting turn-by-turn directions, optimizing for the Traveling Salesman Problem, and much more. Full source code is included in both C# and VB.NET languages; simply select your preferred language to download the associated solution.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/Android/RoutingSample/ScreenShot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/Android/RoutingSample/ScreenShot.png)
 
-# [Site Selection Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/Android/SiteSelectionSample)
+# [Site Selection Sample for Android](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/Android/SiteSelectionSample)
 
 The Site Selection sample template allows you to view, understand, interpret, and visualize spatial data in many ways that reveal relationships, patterns, and trends. In the example illustrated, the user can apply the features of GIS to analyze spatial data to efficiently choose a suitable site for a new retail outlet.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/Android/SiteSelectionSample/ScreenShot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/Android/SiteSelectionSample/ScreenShot.png)
 
-# [Analyzing Visualization Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/AnalizingVisualization)
+# [Analyzing Visualization Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/AnalizingVisualization)
 
 This samples shows you how to explore the different styles available to help you analyze and visualize your data.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/AnalizingVisualization/ScreenShot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/AnalizingVisualization/ScreenShot.gif)
 
-# [Building 3D Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/Building3DSamples)
+# [Building 3D Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/Building3DSamples)
 
 This project shows to create a simulated 3D buildings with iOS map control and shapefile.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/Building3DSamples/ScreenShot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/Building3DSamples/ScreenShot.png)
 
-# [ThinkGeo Cloud Vector Maps Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/CloudVetorMaps)
+# [ThinkGeo Cloud Vector Maps Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/CloudVetorMaps)
 
 This sample demonstrates how you can draw the map with Vector Tiles requested from ThinkGeo Cloud Services in your Map Suite GIS applications, with any style you want from [StyleJSON (Mapping Definition Grammar)](https://wiki.thinkgeo.com/wiki/thinkgeo_stylejson). It will show you how to use the XyzFileBitmapTileCache and XyzFileVectorTileCache to improve the performance of map rendering. It supports have 3 built-in default map styles and more awasome styles from StyleJSON file you passed in, by 'Custom':
 - Light
@@ -119,51 +119,51 @@ This sample demonstrates how you can draw the map with Vector Tiles requested fr
 
 ThinkGeo Cloud Vector Maps support would work in all of the Map Suite controls such as Wpf, Web, MVC, WebApi, Android and iOS.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/CloudVetorMaps/Screenshot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/CloudVetorMaps/Screenshot.gif)
 
-# [Draw Edit Features Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/DrawEditFeatures)
+# [Draw Edit Features Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/DrawEditFeatures)
 
 This samples shows you how to implement drawing and editing shapes into your web application.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/DrawEditFeatures/ScreenShot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/DrawEditFeatures/ScreenShot.gif)
 
-# [Earthquake Statistics Sample Template for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/EarthQuakeStatistics)
+# [Earthquake Statistics Sample Template for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/EarthQuakeStatistics)
 
 The Earthquake Statistics sample template is a statistical report system for earthquakes that have occurred in the past few years across the United States. It can help you generate infographics and analyze the severely afflicted areas, or used as supporting evidence when recommending measures to minimize the damage in future quakes.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/EarthQuakeStatistics/ScreenShot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/EarthQuakeStatistics/ScreenShot.png)
 
-# [Geometric Functions Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/GeometricFunctions)
+# [Geometric Functions Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/GeometricFunctions)
 
 This samples shows you how to explore all the different Geometric Functions API's .
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/GeometricFunctions/ScreenShot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/GeometricFunctions/ScreenShot.gif)
 
-# [Getting Started Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/GettingStarted)
+# [Getting Started Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/GettingStarted)
 
 This samples shows you how to get started building your first application with the Map Suite iOS Edition.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/GettingStarted/ScreenShot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/GettingStarted/ScreenShot.gif)
 
-# [Hello World Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/HelloWorldSample)
+# [Hello World Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/HelloWorldSample)
 
 This sample shows you how to get started building your first application with the Map Suite Mobile for iOS 10.0.0.
 
 ![Screenshot](Screenshot.png)
 
-# [How Do I Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/HowDoI)
+# [How Do I Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/HowDoI)
 
 The "How Do I?" samples collection is a comprehensive set containing dozens of interactive samples.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/HowDoI/Screenshot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/HowDoI/Screenshot.png)
 
-# [Labeling Style Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/LabelStyleSample)
+# [Labeling Style Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/LabelStyleSample)
 
 This samples shows you how to examine different labeling techniques to make your maps informative.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/LabelStyleSample/ScreenShot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/LabelStyleSample/ScreenShot.gif)
 
-# [ThinkGeo MBTiles Maps Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/MBTilesMapSample)
+# [ThinkGeo MBTiles Maps Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/MBTilesMapSample)
 
 This sample demonstrates how you can draw the map with Vector Tiles saved in *.MBTiles in your Map Suite GIS applications, with any style you want from [StyleJSON (Mapping Defination Grammar)](https://wiki.thinkgeo.com/wiki/thinkgeo_stylejson). It will show you how to use the XyzFileBitmapTileCache to improve the performance of map rendering.
 
@@ -173,30 +173,30 @@ If you want the *.mbtile file of any area in the world, or you have any requirem
 
 *.MBTile format can be supported in all of the Map Suite controls such as Wpf, Web, MVC, WebApi, Android and iOS.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/MBTilesMapSample/Screenshot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/MBTilesMapSample/Screenshot.gif)
 
-# [Quickstart Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/QuickStartSample)
+# [Quickstart Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/QuickStartSample)
 
 The Map Suite iOS QuickStart Guide will guide you through the process of creating a sample application and will help you become familiar with Map Suite. The QuickStart Guide supports iOS 10.0.0.0 and higher and will show you how to create an iOS application.
 
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/QuickStartSample/Screenshot.PNG)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/QuickStartSample/Screenshot.PNG)
 
-# [Routing Sample For iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/RoutingSample)
+# [Routing Sample For iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/RoutingSample)
 
 [Sample Data Download](http://wiki.thinkgeo.com/wiki/_media/routing/routing_howdoi_samples_data.zip)
 
 The Map Suite Routing “How Do I?” solution offers a series of useful how-to examples for using the Map Suite Routing extension. The bundled solution comes with a small set of routable street data from Dallas, TX and demonstrates simple routing, avoiding specific areas, getting turn-by-turn directions, optimizing for the Traveling Salesman Problem, and much more. Full source code is included in both C# and VB.NET languages; simply select your preferred language to download the associated solution.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/RoutingSample/ScreenShot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/RoutingSample/ScreenShot.gif)
 
-# [Site Selection Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/SiteSelectionSample)
+# [Site Selection Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/SiteSelectionSample)
 
 The Site Selection sample template allows you to view, understand, interpret, and visualize spatial data in many ways that reveal relationships, patterns, and trends. In the example illustrated, the user can apply the features of GIS to analyze spatial data to efficiently choose a suitable site for a new retail outlet.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/SiteSelectionSample/ScreenShot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/SiteSelectionSample/ScreenShot.png)
 
-# [ThinkGeo Cloud Maps Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/support/v10/samples/iOS/ThinkGeoCloudMaps)
+# [ThinkGeo Cloud Maps Sample for iOS](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/tree/10.6.7/samples/iOS/ThinkGeoCloudMaps)
 
 This sample demonstrates how you can display ThinkGeo Cloud Maps in your Map Suite GIS applications. It will show you how to use the XYZFileBitmapTileCache to improve the performance of map rendering. ThinkGeoCloudMapsOverlay uses the ThinkGeo Cloud XYZ Tile Server as raster map tile server. It supports 5 different map styles:
 - Light
@@ -207,4 +207,4 @@ This sample demonstrates how you can display ThinkGeo Cloud Maps in your Map Sui
 
 ThinkGeo Cloud Maps support would work in all of the Map Suite controls such as Wpf, WinForms, Web, MVC, WebApi and Android.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/support/v10/samples/iOS/ThinkGeoCloudMaps/Screenshot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-mobile-maps/-/raw/10.6.7/samples/iOS/ThinkGeoCloudMaps/Screenshot.gif)
